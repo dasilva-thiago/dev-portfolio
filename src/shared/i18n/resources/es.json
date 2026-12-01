@@ -35,7 +35,7 @@
       "ingeniería en computación"
     ],
     "stack": "TypeScript · Node.js · PostgreSQL",
-    "description": "Creé eduAssets, un sistema en uso en una escuela estatal de Brasil, con 192 equipos controlados y más de 66 solicitudes atendidas.",
+    "description": "Creé eduAssets, un sistema en uso en una escuela estatal de Brasil, con 195 equipos controlados y más de 112 solicitudes atendidas.",
     "location": "Remoto en Brasil",
     "cta": "Ver eduAssets"
   },
@@ -85,7 +85,7 @@
       "date": "2026 - Presente",
       "title": "Soporte Técnico y Técnico en Informática",
       "place": "SEDUC-SP · PROATI",
-      "description": "Soporte de sistemas, plataformas digitales y equipos en actividades académicas y administrativas, incluido el mantenimiento de computadoras, impresoras, portátiles y tabletas. Recojo las necesidades de los usuarios y convierto problemas operativos en requisitos y funcionalidades. Aquí desarrollé eduAssets, que hoy controla los 192 equipos de la escuela.",
+      "description": "Soporte de sistemas, plataformas digitales y equipos en actividades académicas y administrativas, incluido el mantenimiento de computadoras, impresoras, portátiles y tabletas. Recojo las necesidades de los usuarios y convierto problemas operativos en requisitos y funcionalidades. Aquí desarrollé eduAssets, que hoy controla los 195 equipos de la escuela.",
       "tags": [
         "Soporte Técnico",
         "Levantamiento de Requisitos",
@@ -96,7 +96,7 @@
       "highlights": [
         "Soporte en el uso de sistemas, plataformas digitales y equipos tecnológicos en actividades académicas y administrativas.",
         "Mantenimiento diario de equipos: computadoras, impresoras, portátiles, tabletas y demás equipos de la escuela.",
-        "Desarrollo de eduAssets, solución web para digitalizar el control de préstamos, devoluciones e incidencias de equipos, usada hoy en el control de 192 equipos, con más de 66 solicitudes atendidas hasta el 05/11/2026.",
+        "Desarrollo de eduAssets, solución web para digitalizar el control de préstamos, devoluciones e incidencias de equipos, usada hoy en el control de 195 equipos, con más de 112 solicitudes atendidas hasta el 05/11/2026.",
         "Identificación de necesidades de los usuarios y transformación de problemas operativos en requisitos, reglas de negocio y funcionalidades.",
         "Desarrollo e integración de backend, APIs REST y bases de datos, además de documentación técnica y mejora continua."
       ],
@@ -180,10 +180,10 @@
       "tag": "FULL STACK",
       "title": "eduAssets",
       "alt": "Banner de eduAssets",
-      "description": "Sistema full stack en uso en una escuela estatal de São Paulo: controla 192 equipos, ya atendió más de 66 solicitudes y genera los informes usados cada semana para declarar el inventario a los inspectores del Estado. Frontend en TypeScript y Vite, API en Node.js con Express 5, Prisma y PostgreSQL, y lectura opcional por RFID.",
+      "description": "Sistema full stack en uso en una escuela estatal de São Paulo: controla 195 equipos, ya atendió más de 112 solicitudes y genera los informes usados cada semana para declarar el inventario a los inspectores del Estado. Frontend en TypeScript y Vite, API en Node.js con Express 5, Prisma y PostgreSQL, y lectura opcional por RFID.",
       "article": {
         "intro": [
-          "eduAssets es un sistema de gestión de equipos escolares que creé en mi trabajo en PROATI para digitalizar el control de préstamos, devoluciones e incidencias. Hoy controla los 192 equipos de una escuela estatal en Pindamonhangaba y ya atendió más de 66 solicitudes."
+          "eduAssets es un sistema de gestión de equipos escolares que creé en mi trabajo en PROATI para digitalizar el control de préstamos, devoluciones e incidencias. Hoy controla los 195 equipos de una escuela estatal en Pindamonhangaba y ya atendió más de 112 solicitudes."
         ],
         "sections": [
           {

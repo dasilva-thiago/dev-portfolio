@@ -28,7 +28,7 @@
       "bullets": [
         "Suporte ao uso de sistemas, plataformas digitais e equipamentos tecnológicos em atividades acadêmicas e administrativas.",
         "Manutenção de equipamentos no dia a dia: computadores, impressoras, notebooks, tablets e demais equipamentos da escola.",
-        "Desenvolvimento do eduAssets, solução web para digitalizar o controle de empréstimos, devoluções e ocorrências de equipamentos, hoje usada no controle de 192 equipamentos, com mais de 66 chamados atendidos até 05/11/2026.",
+        "Desenvolvimento do eduAssets, solução web para digitalizar o controle de empréstimos, devoluções e ocorrências de equipamentos, hoje usada no controle de 195 equipamentos, com mais de 112 chamados atendidos até 05/11/2026.",
         "Levantamento de necessidades dos usuários e transformação de problemas operacionais em requisitos, regras de negócio e funcionalidades.",
         "Desenvolvimento e integração de backend, APIs REST e banco de dados, além de documentação técnica e melhoria contínua."
       ]
@@ -67,7 +67,7 @@
       "name": "eduAssets - Sistema de Gestão de Equipamentos",
       "url": "https://eduassets.tech",
       "tech": "TypeScript, Node.js, Express, PostgreSQL, Prisma, Vite, REST API, Git, Raspberry Pi, RFID",
-      "description": "Aplicação full stack para digitalizar o controle de empréstimos, devoluções e ocorrências de equipamentos a partir de um problema real do ambiente escolar, com software de controle e hardware funcional com Raspberry Pi e RFID. Controle de todos os equipamentos de uma escola estadual em Pindamonhangaba (192 equipamentos), com mais de 66 chamados atendidos desde a fase de testes até 05/11/2026. Relatórios gerados pelo sistema usados semanalmente para declarar o estoque a fiscais e agentes do Estado de São Paulo. APIs REST, endpoints, validações e regras de negócio com Node.js e Express; modelagem do banco PostgreSQL com Prisma, incluindo relacionamentos, estados das entidades e regras de consistência. Aplicação estruturada com separação de responsabilidades, controle de acesso e foco em manutenção, clareza e evolução do código, com Git para versionamento e ferramentas de IA como apoio ao desenvolvimento, análise técnica e documentação. Hospedagem configurada por mim em uma VM Ubuntu na Oracle Cloud, com a aplicação rodando em Docker e uso frequente de CI/CD e deploy."
+      "description": "Aplicação full stack para digitalizar o controle de empréstimos, devoluções e ocorrências de equipamentos a partir de um problema real do ambiente escolar, com software de controle e hardware funcional com Raspberry Pi e RFID. Controle de todos os equipamentos de uma escola estadual em Pindamonhangaba (195 equipamentos), com mais de 112 chamados atendidos desde a fase de testes até 05/11/2026. Relatórios gerados pelo sistema usados semanalmente para declarar o estoque a fiscais e agentes do Estado de São Paulo. APIs REST, endpoints, validações e regras de negócio com Node.js e Express; modelagem do banco PostgreSQL com Prisma, incluindo relacionamentos, estados das entidades e regras de consistência. Aplicação estruturada com separação de responsabilidades, controle de acesso e foco em manutenção, clareza e evolução do código, com Git para versionamento e ferramentas de IA como apoio ao desenvolvimento, análise técnica e documentação. Hospedagem configurada por mim em uma VM Ubuntu na Oracle Cloud, com a aplicação rodando em Docker e uso frequente de CI/CD e deploy."
     },
     {
       "name": "Buenos Aires Explorer",
