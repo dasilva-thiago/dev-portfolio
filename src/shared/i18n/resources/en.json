@@ -35,7 +35,7 @@
       "a computer engineering student"
     ],
     "stack": "TypeScript · Node.js · PostgreSQL",
-    "description": "I built eduAssets, a system in use at a public school in Brazil, with 195 devices tracked and over 112 tickets handled.",
+    "description": "I built eduAssets, a system in use at a public school in Brazil, with 195 devices tracked, over 286 tickets handled and over 1,971 devices loaned.",
     "location": "Remote in Brazil",
     "cta": "See eduAssets"
   },
@@ -85,7 +85,7 @@
       "date": "2026 — Present",
       "title": "Technical Support & IT Technician",
       "place": "SEDUC-SP · PROATI",
-      "description": "Support for systems, digital platforms and equipment used in academic and administrative activities, including maintenance of computers, printers, laptops and tablets. I gather needs from users and turn operational problems into requirements and features. This is where I built eduAssets, which now tracks all 195 devices at the school.",
+      "description": "Support for systems, digital platforms and equipment used in academic and administrative activities, including maintenance of computers, printers, laptops and tablets. I gather needs from users and turn operational problems into requirements and features. This is where I built eduAssets, which now tracks all 195 devices at the school and has logged over 1,971 device loans across more than 286 tickets.",
       "tags": [
         "Technical Support",
         "Requirements Gathering",
@@ -96,7 +96,7 @@
       "highlights": [
         "Provided support for systems, digital platforms, and technology equipment used in academic and administrative activities.",
         "Performed day-to-day maintenance of computers, printers, laptops, tablets, and other school equipment.",
-        "Developed eduAssets, a web solution to digitize equipment loan, return, and incident tracking, now used to control 195 devices, with more than 112 tickets handled as of November 5, 2026.",
+        "Developed eduAssets, a web solution to digitize equipment loan, return, and incident tracking, now used to control 195 devices, with more than 286 tickets handled and more than 1,971 devices loaned as of December 3, 2026.",
         "Gathered user needs and translated operational problems into requirements, business rules, and software features.",
         "Developed and integrated backend services, REST APIs, and databases, as well as technical documentation and continuous improvement initiatives."
       ],
@@ -180,10 +180,10 @@
       "tag": "FULL STACK",
       "title": "eduAssets",
       "alt": "EduAssets Banner",
-      "description": "Full stack system in use at a public school in São Paulo state: it tracks 195 devices, has handled over 112 tickets, and generates the reports used every week to declare inventory to state inspectors. TypeScript and Vite frontend, Node.js API with Express 5, Prisma and PostgreSQL, and optional RFID reading.",
+      "description": "Full stack system in use at a public school in São Paulo state: it tracks 195 devices, has handled over 286 tickets with over 1,971 devices loaned, and generates the reports used every week to declare inventory to state inspectors. TypeScript and Vite frontend, Node.js API with Express 5, Prisma and PostgreSQL, and optional RFID reading.",
       "article": {
         "intro": [
-          "eduAssets is a school equipment management system I built while working at PROATI to digitize the control of loans, returns and incidents. It now tracks all 195 devices at a public school in Pindamonhangaba and has handled over 112 tickets."
+          "eduAssets is a school equipment management system I built while working at PROATI to digitize the control of loans, returns and incidents. It now tracks all 195 devices at a public school in Pindamonhangaba and has handled over 286 tickets, with over 1,971 devices loaned."
         ],
         "sections": [
           {

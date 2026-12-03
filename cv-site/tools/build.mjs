@@ -23,7 +23,7 @@ const T = {
   pt: {
     availability: "disponível para estágio e vaga júnior",
     role: "Desenvolvedor Full Stack Júnior",
-    about: "Criei o eduAssets, sistema em uso em uma escola estadual, com 192 equipamentos controlados e mais de 66 chamados atendidos.",
+    about: "Criei o eduAssets, sistema em uso em uma escola estadual, com 195 equipamentos controlados, mais de 286 chamados atendidos e mais de 1.971 equipamentos emprestados.",
     location: "Remoto no Brasil",
     resumes: "Currículos",
     view: "Ver online",
@@ -41,7 +41,7 @@ const T = {
   en: {
     availability: "open to internships and junior roles",
     role: "Junior Full Stack Developer",
-    about: "I built eduAssets, a system in use at a public school in Brazil, with 192 devices tracked and over 66 tickets handled.",
+    about: "I built eduAssets, a system in use at a public school in Brazil, with 195 devices tracked, over 286 tickets handled and over 1,971 devices loaned.",
     location: "Remote in Brazil",
     resumes: "Resumes",
     view: "View online",
@@ -59,7 +59,7 @@ const T = {
   es: {
     availability: "disponible para prácticas y puestos junior",
     role: "Desarrollador Full Stack Junior",
-    about: "Creé eduAssets, un sistema en uso en una escuela estatal de Brasil, con 192 equipos controlados y más de 66 solicitudes atendidas.",
+    about: "Creé eduAssets, un sistema en uso en una escuela estatal de Brasil, con 195 equipos controlados, más de 286 solicitudes atendidas y más de 1971 equipos prestados.",
     location: "Remoto en Brasil",
     resumes: "Currículums",
     view: "Ver en línea",

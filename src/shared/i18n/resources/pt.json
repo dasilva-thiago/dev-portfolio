@@ -35,7 +35,7 @@
       "estudante eng. computação"
     ],
     "stack": "TypeScript · Node.js · PostgreSQL",
-    "description": "Criei o eduAssets, sistema em uso em uma escola estadual, com 195 equipamentos controlados e mais de 112 chamados atendidos.",
+    "description": "Criei o eduAssets, sistema em uso em uma escola estadual, com 195 equipamentos controlados, mais de 286 chamados atendidos e mais de 1.971 equipamentos emprestados.",
     "location": "Remoto no Brasil",
     "cta": "Ver eduAssets"
   },
@@ -85,7 +85,7 @@
       "date": "2026 - Presente",
       "title": "Suporte Técnico e Técnico em Informática",
       "place": "SEDUC-SP · PROATI",
-      "description": "Suporte a sistemas, plataformas digitais e equipamentos em atividades acadêmicas e administrativas, incluindo a manutenção de computadores, impressoras, notebooks e tablets. Levanto necessidades com os usuários e transformo problemas operacionais em requisitos e funcionalidades. Foi aqui que desenvolvi o eduAssets, que hoje controla os 195 equipamentos da escola.",
+      "description": "Suporte a sistemas, plataformas digitais e equipamentos em atividades acadêmicas e administrativas, incluindo a manutenção de computadores, impressoras, notebooks e tablets. Levanto necessidades com os usuários e transformo problemas operacionais em requisitos e funcionalidades. Foi aqui que desenvolvi o eduAssets, que hoje controla os 195 equipamentos da escola e já registrou mais de 1.971 equipamentos emprestados em mais de 286 chamados.",
       "tags": [
         "Suporte Técnico",
         "Levantamento de Requisitos",
@@ -96,7 +96,7 @@
       "highlights": [
         "Suporte ao uso de sistemas, plataformas digitais e equipamentos tecnológicos em atividades acadêmicas e administrativas.",
         "Manutenção de equipamentos no dia a dia: computadores, impressoras, notebooks, tablets e demais equipamentos da escola.",
-        "Desenvolvimento do eduAssets, solução web para digitalizar o controle de empréstimos, devoluções e ocorrências de equipamentos, hoje usada no controle de 195 equipamentos, com mais de 112 chamados atendidos até 05/11/2026.",
+        "Desenvolvimento do eduAssets, solução web para digitalizar o controle de empréstimos, devoluções e ocorrências de equipamentos, hoje usada no controle de 195 equipamentos, com mais de 286 chamados atendidos e mais de 1.971 equipamentos emprestados até 03/12/2026.",
         "Levantamento de necessidades dos usuários e transformação de problemas operacionais em requisitos, regras de negócio e funcionalidades.",
         "Desenvolvimento e integração de backend, APIs REST e banco de dados, além de documentação técnica e melhoria contínua."
       ],
@@ -180,10 +180,10 @@
       "tag": "FULL STACK",
       "title": "eduAssets",
       "alt": "Banner do eduAssets",
-      "description": "Sistema full stack em uso em uma escola estadual: controla 195 equipamentos, já atendeu mais de 112 chamados e gera os relatórios usados toda semana para declarar o estoque a fiscais do Estado de São Paulo. Frontend em TypeScript e Vite, API em Node.js com Express 5, Prisma e PostgreSQL, e leitura opcional por RFID.",
+      "description": "Sistema full stack em uso em uma escola estadual: controla 195 equipamentos, já atendeu mais de 286 chamados, com mais de 1.971 equipamentos emprestados, e gera os relatórios usados toda semana para declarar o estoque a fiscais do Estado de São Paulo. Frontend em TypeScript e Vite, API em Node.js com Express 5, Prisma e PostgreSQL, e leitura opcional por RFID.",
       "article": {
         "intro": [
-          "O eduAssets é um sistema de gestão de equipamentos escolares que criei no meu trabalho no PROATI para digitalizar o controle de empréstimos, devoluções e ocorrências. Hoje ele controla todos os 195 equipamentos de uma escola estadual em Pindamonhangaba e já atendeu mais de 112 chamados."
+          "O eduAssets é um sistema de gestão de equipamentos escolares que criei no meu trabalho no PROATI para digitalizar o controle de empréstimos, devoluções e ocorrências. Hoje ele controla todos os 195 equipamentos de uma escola estadual em Pindamonhangaba e já atendeu mais de 286 chamados, com mais de 1.971 equipamentos emprestados."
         ],
         "sections": [
           {

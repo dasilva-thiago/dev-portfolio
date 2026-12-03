@@ -28,7 +28,7 @@
       "bullets": [
         "Provided support for systems, digital platforms, and technology equipment used in academic and administrative activities.",
         "Performed day-to-day maintenance of computers, printers, laptops, tablets, and other school equipment.",
-        "Developed eduAssets, a web solution to digitize equipment loan, return, and incident tracking, now used to control 195 devices, with more than 112 tickets handled as of November 5, 2026.",
+        "Developed eduAssets, a web solution to digitize equipment loan, return, and incident tracking, now used to control 195 devices, with more than 286 tickets handled and more than 1,971 devices loaned as of December 3, 2026.",
         "Gathered user needs and translated operational problems into requirements, business rules, and software features.",
         "Developed and integrated backend services, REST APIs, and databases, as well as technical documentation and continuous improvement initiatives."
       ]
@@ -67,7 +67,7 @@
       "name": "eduAssets - Equipment Management System",
       "url": "https://eduassets.tech",
       "tech": "TypeScript, Node.js, Express, PostgreSQL, Prisma, Vite, REST API, Git, Raspberry Pi, RFID",
-      "description": "Full-stack application to digitize equipment loan, return, and incident tracking based on a real problem in a school environment, with control software and working hardware using Raspberry Pi and RFID. Controls all equipment at a public school in Pindamonhangaba (195 devices), with more than 112 tickets handled from the testing phase through November 5, 2026; the system generates reports used weekly to declare inventory to inspectors and agents of the State of São Paulo. REST APIs, endpoints, validations, and business rules with Node.js and Express; PostgreSQL database modeled with Prisma, including relationships, entity states, and data consistency rules. Application structured with separation of responsibilities, access control, and a focus on maintainability, clarity, and code evolution, using Git for version control and AI tools to support development, technical analysis, and documentation. Hosting configured by me on an Ubuntu VM on Oracle Cloud, with the application running in Docker and frequent use of CI/CD and deployment."
+      "description": "Full-stack application to digitize equipment loan, return, and incident tracking based on a real problem in a school environment, with control software and working hardware using Raspberry Pi and RFID. Controls all equipment at a public school in Pindamonhangaba (195 devices), with more than 286 tickets handled and more than 1,971 devices loaned from the testing phase through December 3, 2026; the system generates reports used weekly to declare inventory to inspectors and agents of the State of São Paulo. REST APIs, endpoints, validations, and business rules with Node.js and Express; PostgreSQL database modeled with Prisma, including relationships, entity states, and data consistency rules. Application structured with separation of responsibilities, access control, and a focus on maintainability, clarity, and code evolution, using Git for version control and AI tools to support development, technical analysis, and documentation. Hosting configured by me on an Ubuntu VM on Oracle Cloud, with the application running in Docker and frequent use of CI/CD and deployment."
     },
     {
       "name": "Buenos Aires Explorer",
