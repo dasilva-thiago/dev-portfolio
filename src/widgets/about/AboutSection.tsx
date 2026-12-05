@@ -1,7 +1,7 @@
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { useRef } from "react";
 import { Link } from "react-router";
-import { EXPERIENCE } from "~/entities/experience/model/experience";
+import { EXPERIENCE, FEATURED_EXPERIENCE, type ExperienceEntry } from "~/entities/experience/model/experience";
 import { EXPERIENCE_PATH } from "~/entities/experience/model/paths";
 import { ExperienceCard } from "~/entities/experience/ui/ExperienceCard";
 import profile from "~/shared/assets/img/profile-about.webp";
@@ -19,6 +19,23 @@ const COPY =
 
 const GROUP_LABEL = "text-[12px] font-semibold uppercase tracking-[0.07em] text-muted";
 
+// Each entry hangs from the rail by a small ring; the current role's ring is filled.
+const RAIL = "relative ml-[5px] border-l border-line";
+const STOP =
+  "relative pl-5 before:absolute before:-left-[6px] before:top-[17px] before:size-[11px] before:rounded-full before:border-2 before:border-link before:content-['']";
+
+function Timeline({ entries, linkTo }: { entries: ExperienceEntry[]; linkTo?: (id: string) => string }) {
+  return (
+    <ol className={RAIL}>
+      {entries.map((entry) => (
+        <li key={entry.id} className={`${STOP} ${entry.id === FEATURED_EXPERIENCE ? "before:bg-fill" : "before:bg-page"}`}>
+          <ExperienceCard entry={entry} variant="row" to={linkTo?.(entry.id)} />
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function AboutSection() {
   const { t } = useT();
   const localize = useLocalizedPath();
@@ -29,7 +46,7 @@ export function AboutSection() {
     <section id="about" className={`${SECTION} ${SECTION_BLOCK} cursor-default`} ref={section}>
       <SectionHeading>{t("sections.about.title")}</SectionHeading>
 
-      <div className="grid grid-cols-2 items-start gap-12 max-bp850:gap-8 max-bp740:grid-cols-1">
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] items-start gap-16 max-bp1024:gap-10 max-bp740:grid-cols-1">
         <div className="flex flex-col gap-5 max-bp740:items-center max-bp740:text-center">
           <div className="flex items-center gap-4 max-bp740:flex-col max-bp740:text-center">
             <img
@@ -57,16 +74,15 @@ export function AboutSection() {
           <p className={COPY}>{t("about.bio")}</p>
         </div>
 
-        <div className="mx-auto flex w-full max-w-[75%] flex-col gap-2 max-bp1024:max-w-full">
-          <p className={`${GROUP_LABEL} pb-0.5 pt-0`}>{t("sections.about.education")}</p>
-          {EXPERIENCE.filter((entry) => entry.group === "education").map((entry) => (
-            <ExperienceCard key={entry.id} entry={entry} />
-          ))}
+        <div className="flex w-full flex-col gap-3">
+          <p className={GROUP_LABEL}>{t("sections.about.education")}</p>
+          <Timeline entries={EXPERIENCE.filter((entry) => entry.group === "education")} />
 
-          <p className={`${GROUP_LABEL} pb-0.5 pt-2`}>{t("sections.about.experience")}</p>
-          {EXPERIENCE.filter((entry) => entry.group === "experience").map((entry) => (
-            <ExperienceCard key={entry.id} entry={entry} to={localize(`${EXPERIENCE_PATH}#${entry.id}`)} />
-          ))}
+          <p className={`${GROUP_LABEL} pt-4`}>{t("sections.about.experience")}</p>
+          <Timeline
+            entries={EXPERIENCE.filter((entry) => entry.group === "experience")}
+            linkTo={(id) => localize(`${EXPERIENCE_PATH}#${id}`)}
+          />
 
           <Link
             to={localize(EXPERIENCE_PATH)}
