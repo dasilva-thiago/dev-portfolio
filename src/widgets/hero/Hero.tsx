@@ -47,7 +47,7 @@ export function Hero() {
 
   return (
     <section
-      className={`hero-section ${SECTION} flex min-h-[min(calc(100svh-110px),700px)] cursor-default items-center max-bp1024:min-h-[calc(100svh-90px)] max-bp600:mb-0 max-bp600:min-h-0 max-bp600:pb-10 max-bp600:pt-[78px]`}
+      className={`hero-section ${SECTION} flex min-h-[calc(100svh-110px)] cursor-default items-center max-bp1024:min-h-[calc(100svh-90px)] max-bp600:mb-0 max-bp600:min-h-0 max-bp600:pb-10 max-bp600:pt-[78px]`}
     >
       <div className="mx-auto w-full max-w-[1200px]">
         <h1 className="animate-fade-up motion-reduce:animate-none whitespace-nowrap font-[family-name:var(--font-hero)] text-[clamp(44px,8.6vw,128px)] font-bold leading-[0.98] tracking-[-0.035em] text-text max-bp600:text-[11.5vw] hc:text-link hc:[-webkit-text-fill-color:var(--link-color)]">
