@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-locale="pt">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,12 +7,17 @@
     <title>Thiago da Silva · Sistemas, automações e sites</title>
     <meta name="description" content="Sistemas web, automação de planilhas, sites e correção de bugs para pequenos negócios, com preço fechado antes de começar.">
     <link rel="canonical" href="https://services.dasilva-thiago.dev/">
+    <link rel="alternate" hreflang="pt-BR" href="https://services.dasilva-thiago.dev/">
+    <link rel="alternate" hreflang="en" href="https://services.dasilva-thiago.dev/en">
+    <link rel="alternate" hreflang="es" href="https://services.dasilva-thiago.dev/es">
+    <link rel="alternate" hreflang="x-default" href="https://services.dasilva-thiago.dev/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Thiago da Silva · Sistemas, automações e sites">
     <meta property="og:description" content="Menos trabalho manual, mais tempo para o seu negócio. Preço fechado antes de começar.">
     <meta property="og:url" content="https://services.dasilva-thiago.dev/">
     <meta property="og:image" content="https://services.dasilva-thiago.dev/assets/img/eduAssets_banner-for-card.webp">
     <meta property="og:locale" content="pt_BR">
+    <meta name="theme-color" content="#faf6ec">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <link rel="preload" href="/assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/syne-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,6 +25,7 @@
     <link rel="stylesheet" href="/assets/site.css">
     <link rel="stylesheet" href="/assets/services.css">
     <script src="/assets/site.js" defer></script>
+    <script src="/assets/services.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
@@ -29,25 +35,31 @@
           <span class="nav-divider" aria-hidden="true"></span>
           <button type="button" class="nav-icon theme-toggle" data-toggle="dark" aria-pressed="false" aria-label="Temas"><svg class="icon icon-sun" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon icon-moon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg></button>
           <button type="button" class="nav-icon" data-toggle="contrast" aria-pressed="false" aria-label="Alto contraste"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg></button>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <a class="nav-icon" href="/" hreflang="pt-BR" lang="pt-BR" data-lang-link="pt" aria-label="Português" aria-current="page"><img class="flag" src="/assets/flags/br.svg" alt="" width="20" height="15"></a>
+          <a class="nav-icon" href="/en" hreflang="en" lang="en" data-lang-link="en" aria-label="English"><img class="flag" src="/assets/flags/us.svg" alt="" width="20" height="15"></a>
+          <a class="nav-icon" href="/es" hreflang="es" lang="es" data-lang-link="es" aria-label="Español"><img class="flag" src="/assets/flags/es.svg" alt="" width="20" height="15"></a>
       </nav>
     </header>
     <main id="main" class="services">
 
       <section class="hero" aria-labelledby="titulo">
         <div class="hero-text">
-          <p class="chip">desenvolvedor freelancer · atendo todo o Brasil</p>
           <h1 id="titulo">Menos trabalho manual. <em>Mais tempo</em> para o seu negócio.</h1>
           <p class="hero-sub">Sistemas, automações e sites sob medida, com preço fechado antes de começar.</p>
           <div class="cta-row">
-            <a class="btn btn-wa" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Pedir orçamento</a>
-            <a class="btn" href="#servicos">Ver serviços</a>
+            <a class="btn btn-wa" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&amp;body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Pedir orçamento</a>
+            <a class="btn btn-secondary" href="#servicos">Ver serviços</a>
           </div>
-          <p class="trust"><svg class="icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 192c0-35.3 28.7-64 64-64l64 0 127.9-115.1c18.3-16.4 46-16.4 64.2 0L448 128 512 128c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 192zM224 376l0 88 128 0 0-88c0-22.1-17.9-40-40-40l-48 0c-22.1 0-40 17.9-40 40zm-112 8c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0zm16-144l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16zM496 384c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0zm16-144l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16zM288 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z"/></svg> Meu sistema eduAssets está em uso numa escola estadual de SP</p>
+          <div class="proof">
+            <p class="chip"><span class="mark">desenvolvedor freelancer · atendo todo o Brasil</span></p>
+            <p class="trust"><svg class="icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 192c0-35.3 28.7-64 64-64l64 0 127.9-115.1c18.3-16.4 46-16.4 64.2 0L448 128 512 128c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 192zM224 376l0 88 128 0 0-88c0-22.1-17.9-40-40-40l-48 0c-22.1 0-40 17.9-40 40zm-112 8c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0zm16-144l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16zM496 384c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0zm16-144l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16zM288 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z"/></svg> Meu sistema eduAssets está em uso numa escola estadual de SP</p>
+          </div>
         </div>
         <img class="hero-img" src="/assets/img/eduassets-escola.webp" alt="eduAssets aberto em um computador da escola" width="480" height="1066" fetchpriority="high">
       </section>
 
-      <section aria-labelledby="antes-titulo">
+      <section class="reveal" aria-labelledby="antes-titulo">
         <h2 class="section-label" id="antes-titulo">O que muda no seu dia a dia</h2>
         <ul class="swap">
           <li><span class="swap-from"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 64C0 28.7 28.7 0 64 0L213.5 0c17 0 33.3 6.7 45.3 18.7L365.3 125.3c12 12 18.7 28.3 18.7 45.3L384 448c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zm208-5.5l0 93.5c0 13.3 10.7 24 24 24L325.5 176 208 58.5zM120 256c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0zm0 96c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0z"/></svg> Controle no papel</span><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg><span class="swap-to"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M64 32C28.7 32 0 60.7 0 96l0 64c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-64c0-35.3-28.7-64-64-64L64 32zm216 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64l0 64c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-64c0-35.3-28.7-64-64-64L64 288zm216 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/></svg> Sistema online</span></li>
@@ -56,7 +68,7 @@
         </ul>
       </section>
 
-      <section id="servicos" aria-labelledby="servicos-titulo">
+      <section id="servicos" class="reveal" aria-labelledby="servicos-titulo">
         <h2 class="section-label" id="servicos-titulo">Serviços</h2>
         <ul class="services-grid">
           <li class="service">
@@ -98,7 +110,7 @@
               <p>Estoque, agendamentos, cadastros e relatórios em um só lugar.</p>
               <div class="service-foot">
                 <span class="price">a partir de <strong>R$ 900</strong></span>
-                <a class="btn btn-wa btn-small" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%3A%20Sistema%20sob%20medida."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Quero</a>
+                <a class="btn btn-wa btn-small" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&amp;body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%3A%20Sistema%20sob%20medida."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Quero</a>
               </div>
             </div>
           </li>
@@ -127,7 +139,7 @@
               <p>Excel e CSV juntos, limpos e com relatório pronto.</p>
               <div class="service-foot">
                 <span class="price">a partir de <strong>R$ 150</strong></span>
-                <a class="btn btn-wa btn-small" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%3A%20Automa%C3%A7%C3%A3o%20de%20planilhas."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Quero</a>
+                <a class="btn btn-wa btn-small" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&amp;body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%3A%20Automa%C3%A7%C3%A3o%20de%20planilhas."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Quero</a>
               </div>
             </div>
           </li>
@@ -158,7 +170,7 @@
               <p>Bonito no celular e com botão direto para o seu WhatsApp.</p>
               <div class="service-foot">
                 <span class="price">a partir de <strong>R$ 400</strong></span>
-                <a class="btn btn-wa btn-small" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%3A%20Site%20ou%20landing%20page."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Quero</a>
+                <a class="btn btn-wa btn-small" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&amp;body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%3A%20Site%20ou%20landing%20page."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Quero</a>
               </div>
             </div>
           </li>
@@ -194,7 +206,7 @@
               <p>Cardápio digital com QR code e perfil no Google.</p>
               <div class="service-foot">
                 <span class="price">a partir de <strong>R$ 150</strong></span>
-                <a class="btn btn-wa btn-small" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%3A%20Com%C3%A9rcio%20local."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Quero</a>
+                <a class="btn btn-wa btn-small" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&amp;body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%3A%20Com%C3%A9rcio%20local."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Quero</a>
               </div>
             </div>
           </li>
@@ -234,7 +246,7 @@
               <p>Scripts, e-mails e PDFs automáticos na sua planilha.</p>
               <div class="service-foot">
                 <span class="price">a partir de <strong>R$ 120</strong></span>
-                <a class="btn btn-wa btn-small" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%3A%20Google%20Planilhas."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Quero</a>
+                <a class="btn btn-wa btn-small" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&amp;body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%3A%20Google%20Planilhas."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Quero</a>
               </div>
             </div>
           </li>
@@ -259,7 +271,7 @@
               <p>Seu sistema ou site travou? Encontro a causa e corrijo.</p>
               <div class="service-foot">
                 <span class="price">a partir de <strong>R$ 80</strong></span>
-                <a class="btn btn-wa btn-small" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%3A%20Corre%C3%A7%C3%A3o%20de%20erros."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Quero</a>
+                <a class="btn btn-wa btn-small" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&amp;body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20de%3A%20Corre%C3%A7%C3%A3o%20de%20erros."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Quero</a>
               </div>
             </div>
           </li>
@@ -267,7 +279,7 @@
         <p class="note">Valores de referência. O preço final vem fechado na proposta, antes de começar.</p>
       </section>
 
-      <section aria-labelledby="projetos-titulo">
+      <section class="reveal" aria-labelledby="projetos-titulo">
         <h2 class="section-label" id="projetos-titulo">Projetos reais</h2>
         <ul class="projects" tabindex="0" aria-label="Projetos, deslize para ver mais">
           <li>
@@ -305,7 +317,7 @@
         </ul>
       </section>
 
-      <section aria-labelledby="como-titulo">
+      <section class="reveal band-soft" aria-labelledby="como-titulo">
         <h2 class="section-label" id="como-titulo">Como funciona</h2>
         <ol class="steps">
           <li><svg class="icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M384 144c0 97.2-86 176-192 176-26.7 0-52.1-5-75.2-14L35.2 349.2c-9.3 4.9-20.7 3.2-28.2-4.2s-9.2-18.9-4.2-28.2l35.6-67.2C14.3 220.2 0 183.6 0 144 0 46.8 86-32 192-32S384 46.8 384 144zm0 368c-94.1 0-172.4-62.1-188.8-144 120-1.5 224.3-86.9 235.8-202.7 83.3 19.2 145 88.3 145 170.7 0 39.6-14.3 76.2-38.4 105.6l35.6 67.2c4.9 9.3 3.2 20.7-4.2 28.2s-18.9 9.2-28.2 4.2L459.2 498c-23.1 9-48.5 14-75.2 14z"/></svg><strong>Você conta o problema</strong><span>Por WhatsApp ou e-mail</span></li>
@@ -314,18 +326,20 @@
         </ol>
       </section>
 
-      <section class="faq" aria-labelledby="faq-titulo">
+      <section class="faq reveal" aria-labelledby="faq-titulo">
         <h2 class="section-label" id="faq-titulo">Dúvidas comuns</h2>
         <details><summary>Quanto tempo leva?</summary><p>Ajustes: poucos dias. Sites: 1 a 2 semanas. O prazo vem escrito na proposta.</p></details>
         <details><summary>Como pago?</summary><p>Metade no início e metade na entrega, por Pix.</p></details>
         <details><summary>Vou ficar dependente de você?</summary><p>Não. Você recebe tudo, inclusive o código, organizado e documentado.</p></details>
       </section>
+    </main>
 
+    <footer class="band-blue">
       <section class="final" aria-labelledby="final-titulo">
         <h2 id="final-titulo">Vamos conversar?</h2>
         <p>Resposta rápida e orçamento sem compromisso.</p>
         <div class="cta-row">
-          <a class="btn btn-wa" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Chamar agora</a>
+          <a class="btn btn-wa" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&amp;body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Chamar agora</a>
         </div>
         <ul class="social">
         <li><a href="https://github.com/dasilva-thiago" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3 .3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5 .3-6.2 2.3zm44.2-1.7c-2.9 .7-4.9 2.6-4.6 4.9 .3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM252.8 8c-138.7 0-244.8 105.3-244.8 244 0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1 100-33.2 167.8-128.1 167.8-239 0-138.7-112.5-244-251.2-244zM105.2 352.9c-1.3 1-1 3.3 .7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3 .3 2.9 2.3 3.9 1.6 1 3.6 .7 4.3-.7 .7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3 .7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3 .7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></a></li>
@@ -334,9 +348,8 @@
         <li><a href="https://www.dasilva-thiago.dev/pt" target="_blank" rel="noopener noreferrer" aria-label="Portfólio"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg></a></li>
       </ul>
       </section>
-
       <p class="foot">Thiago da Silva · <a href="https://www.dasilva-thiago.dev/pt">Portfólio</a> · <a href="https://cv.dasilva-thiago.dev/pt">Currículo</a></p>
-    </main>
-    <div class="sticky-cta"><a class="btn btn-wa btn-block" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Orçamento grátis</a></div>
+    </footer>
+    <div class="sticky-cta"><a class="btn btn-wa btn-block" href="mailto:thiagosilva785@gmail.com?subject=Pedido%20de%20or%C3%A7amento&amp;body=Ol%C3%A1%2C%20Thiago!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento."><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg> Orçamento grátis</a></div>
   </body>
 </html>

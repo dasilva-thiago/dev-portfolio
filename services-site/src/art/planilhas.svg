@@ -1,7 +1,7 @@
 <svg class="art" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <rect class="art-bg" width="480" height="300"/>
   <rect class="art-card" x="28" y="54" width="184" height="192" rx="12"/>
-  <text class="art-head" x="46" y="82">VENDAS.CSV</text>
+  <text class="art-head" x="46" y="82">{{a:csv}}</text>
   <text class="art-raw" x="46" y="112">data;cliente;valor</text>
   <text class="art-raw" x="46" y="136">03/12;Ana;35,00</text>
   <text class="art-raw" x="46" y="160">03/12;;</text>
@@ -9,11 +9,11 @@
   <text class="art-raw" x="46" y="208">05/12;Caio;48,00</text>
   <path class="art-arrow" d="M224 150h28m-9-9 9 9-9 9"/>
   <rect class="art-card" x="264" y="54" width="188" height="192" rx="12"/>
-  <text class="art-title" x="282" y="84">Relatório</text>
+  <text class="art-title" x="282" y="84">{{a:report}}</text>
   <line class="art-rule" x1="282" y1="200" x2="434" y2="200"/>
   <rect class="art-blue" x="290" y="150" width="20" height="50" rx="3"/>
   <rect class="art-blue" x="320" y="126" width="20" height="74" rx="3"/>
   <rect class="art-blue" x="350" y="138" width="20" height="62" rx="3"/>
   <rect class="art-accent" x="380" y="104" width="20" height="96" rx="3"/>
-  <text class="art-head" x="282" y="228">TOTAL DO MÊS</text>
+  <text class="art-head" x="282" y="228">{{a:monthTotal}}</text>
 </svg>

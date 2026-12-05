@@ -3,9 +3,9 @@
   <rect class="art-card" x="36" y="40" width="300" height="220" rx="12"/>
   <rect class="art-head-fill" x="36" y="40" width="300" height="36" rx="12"/>
   <rect class="art-head-fill" x="36" y="64" width="300" height="12"/>
-  <text class="art-head" x="54" y="63">CLIENTE</text>
-  <text class="art-head" x="160" y="63">VENCE</text>
-  <text class="art-head" x="250" y="63">ENVIADO</text>
+  <text class="art-head" x="54" y="63">{{a:customer}}</text>
+  <text class="art-head" x="160" y="63">{{a:due}}</text>
+  <text class="art-head" x="250" y="63">{{a:sent}}</text>
   <line class="art-rule" x1="140" y1="40" x2="140" y2="260"/>
   <line class="art-rule" x1="232" y1="40" x2="232" y2="260"/>
   <text class="art-ink" x="54" y="108">Ana</text>
@@ -19,7 +19,7 @@
   <text class="art-ink" x="54" y="200">Carla</text>
   <text class="art-num" x="160" y="200">15/12</text>
   <rect class="art-warn-soft" x="250" y="186" width="64" height="20" rx="10"/>
-  <text class="art-warn-text" x="260" y="200">agendado</text>
+  <text class="art-warn-text" x="260" y="200">{{a:scheduled}}</text>
   <line class="art-rule" x1="36" y1="218" x2="336" y2="218"/>
   <rect class="art-card" x="356" y="70" width="92" height="64" rx="10"/>
   <path class="art-stroke" d="M368 84h68v38h-68zM368 84l34 22 34-22"/>

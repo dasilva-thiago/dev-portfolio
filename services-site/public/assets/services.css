@@ -6,8 +6,24 @@
   --wa-hover: #11653a;
   --on-wa: #ffffff;
   --card-radius: 16px;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* Dark theme matches the portfolio's "ink-blue night" (src/shared/styles/tokens.css); site.css still carries
+   cv-site's older dark tokens, so these override them. */
 html.dark-mode {
+  --text-color: #f3eedf;
+  --link-color: #f2c25a;
+  --background-color: #0e1621;
+  --white-color: #152030;
+  --border-color: #2b3c52;
+  --border-strong: #4a6080;
+  --muted-color: #aab4c1;
+  --fill-color: #f2b01e;
+  --on-fill: #231f16;
+  --social-icon-color: #aab4c1;
+  --social-icon-bg: rgba(21, 32, 48, 0.4);
+  --shadow-dark-sm: rgba(0, 0, 0, 0.25);
+  --shadow-dark-md: rgba(0, 0, 0, 0.35);
   --accent-secondary: #8db4e0;
   --wa: #25a35f;
   --wa-hover: #2bb86c;
@@ -80,9 +96,46 @@ html.high-contrast {
   gap: 28px;
   align-items: center;
 }
-.hero .chip {
-  margin: 0 0 12px;
-  font-size: 14px;
+/* Availability as a highlighter stroke, not a pill (same treatment as the portfolio hero). */
+.services .chip {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-color);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.mark {
+  padding: 0 2px;
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--fill-color) 50%, transparent) 58%);
+}
+html.dark-mode .mark {
+  background: linear-gradient(transparent 74%, color-mix(in srgb, var(--fill-color) 60%, transparent) 74%);
+}
+html.high-contrast .mark {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* 60-30-10 in the hero: ink blue carries the key phrase, the secondary button and the proof panel. */
+.proof {
+  margin-top: 26px;
+  padding: 18px 20px;
+  border-radius: var(--card-radius);
+  background: color-mix(in srgb, var(--accent-secondary) 14%, var(--white-color));
+}
+html.high-contrast .proof {
+  border: 1px solid var(--border-color);
+}
+.btn-secondary {
+  border-color: var(--accent-secondary);
+  color: var(--accent-secondary);
+}
+.btn-secondary:hover {
+  background: color-mix(in srgb, var(--accent-secondary) 8%, transparent);
+  color: var(--accent-secondary);
 }
 .hero h1 {
   margin: 0;
@@ -93,7 +146,7 @@ html.high-contrast {
 }
 .hero h1 em {
   font-style: normal;
-  color: var(--link-color);
+  color: var(--accent-secondary);
 }
 html.high-contrast .hero h1 em {
   text-decoration: underline;
@@ -109,13 +162,13 @@ html.high-contrast .hero h1 em {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 20px 0 0;
+  margin: 0;
   color: var(--muted-color);
   font-size: 14px;
 }
 .trust .icon {
   flex: none;
-  color: var(--link-color);
+  color: var(--accent-secondary);
 }
 /* A real photo of eduAssets in use at the school, cropped to the monitor and the hands on the keyboard. */
 .hero-img {
@@ -393,12 +446,14 @@ html.high-contrast .hero h1 em {
   line-height: 1.5;
 }
 
-/* Final call */
+/* Final call and footer sit on the ink-blue band. */
+footer.band-blue {
+  margin-top: 72px;
+  padding: 64px 16px 110px;
+}
 .final {
-  padding: 32px 20px;
-  border: 2px solid var(--fill-color);
-  border-radius: 20px;
-  background: var(--white-color);
+  max-width: 1080px;
+  margin: 0 auto;
   text-align: center;
 }
 .final h2 {
@@ -419,6 +474,9 @@ html.high-contrast .hero h1 em {
   margin-top: 20px;
 }
 
+.foot a {
+  color: var(--link-color);
+}
 .foot {
   margin-top: 40px;
   color: var(--muted-color);
@@ -592,7 +650,7 @@ html.high-contrast .hero h1 em {
   fill: var(--text-color);
 }
 .art-bg {
-  fill: color-mix(in srgb, var(--fill-color) 14%, var(--background-color));
+  fill: color-mix(in srgb, var(--accent-secondary) 12%, var(--background-color));
 }
 .art-card {
   fill: var(--white-color);
@@ -705,13 +763,13 @@ html.high-contrast .hero h1 em {
 }
 /* The terminal stays dark in every theme, like a real one. */
 .art-term {
-  fill: #16130d;
+  fill: #0e1621;
 }
 .art-term-dot {
-  fill: #4a4230;
+  fill: #2b3c52;
 }
 .art .art-term-muted {
-  fill: #b5ac95;
+  fill: #aab4c1;
 }
 .art .art-term-strike {
   fill: #f3eedf;
@@ -721,7 +779,7 @@ html.high-contrast .hero h1 em {
   stroke-width: 1.5;
 }
 .art-warn-mark {
-  fill: color-mix(in srgb, #e8b84a 30%, transparent);
+  fill: color-mix(in srgb, #f2b01e 30%, transparent);
 }
 .art-term-ok {
   fill: none;
@@ -734,7 +792,7 @@ html.high-contrast .hero h1 em {
   fill: #25a35f;
 }
 .art-term-cursor {
-  fill: #e8b84a;
+  fill: #f2b01e;
 }
 html.high-contrast .art-bg,
 html.high-contrast .art-head-fill,
@@ -746,4 +804,116 @@ html.high-contrast .art-warn-soft {
 html.high-contrast .art-term {
   fill: #000000;
   stroke: #ffffff;
+}
+
+/* ===== 60-30-10 bands, same tokens as the portfolio's .band-blue / .band-soft ===== */
+.band-blue,
+.band-soft {
+  background-color: var(--background-color);
+  box-shadow: 0 0 0 100vmax var(--background-color);
+  clip-path: inset(0 -100vmax);
+}
+.band-blue {
+  --background-color: #1e4a7a;
+  --white-color: color-mix(in srgb, #1e4a7a 70%, #231f16);
+  --text-color: #faf6ec;
+  --muted-color: color-mix(in srgb, #faf6ec 80%, #1e4a7a);
+  --border-color: color-mix(in srgb, #faf6ec 30%, #1e4a7a);
+  --border-strong: color-mix(in srgb, #faf6ec 48%, #1e4a7a);
+  --link-color: #f2b01e;
+  --fill-color: #f2b01e;
+  --on-fill: #231f16;
+  --accent-secondary: #8db4e0;
+  --social-icon-color: var(--muted-color);
+  --social-icon-bg: transparent;
+  color: var(--text-color);
+}
+.band-soft {
+  --background-color: color-mix(in srgb, #1e4a7a 10%, #faf6ec);
+  padding-block: 44px;
+}
+html.dark-mode .band-blue {
+  --background-color: color-mix(in srgb, #8db4e0 13%, #0e1621);
+  --white-color: color-mix(in srgb, #8db4e0 20%, #0e1621);
+  --text-color: #f3eedf;
+  --muted-color: #aab4c1;
+  --border-color: color-mix(in srgb, #8db4e0 30%, #0e1621);
+  --border-strong: color-mix(in srgb, #8db4e0 45%, #0e1621);
+  --link-color: #f2c25a;
+}
+html.dark-mode .band-soft {
+  --background-color: color-mix(in srgb, #8db4e0 6%, #0e1621);
+}
+html.high-contrast .band-blue,
+html.high-contrast .band-soft {
+  --background-color: #000000;
+  --white-color: #000000;
+  --text-color: #ffffff;
+  --muted-color: #ffffff;
+  --border-color: #ffffff;
+  --link-color: #ffff00;
+  --fill-color: #ffff00;
+  --on-fill: #000000;
+  --accent-secondary: #ffffff;
+  --social-icon-color: #ffffff;
+}
+html {
+  overflow-x: clip;
+}
+html[data-redirecting] body {
+  visibility: hidden;
+}
+
+/* ===== Hover rhythm, same as the portfolio: slower, softer, cards wait 75ms before reacting ===== */
+.services .btn,
+footer .btn,
+.sticky-cta .btn {
+  transition: transform 350ms var(--ease-soft), box-shadow 350ms var(--ease-soft), filter 350ms var(--ease-soft), background-color 350ms var(--ease-soft);
+}
+.services .btn:hover,
+footer .btn:hover {
+  transform: translateY(-2px);
+}
+.service,
+.projects a {
+  transition: transform 500ms var(--ease-soft), border-color 400ms var(--ease-soft), box-shadow 500ms var(--ease-soft);
+}
+.service:hover,
+.projects a:hover {
+  transform: translateY(-3px);
+  transition-delay: 75ms;
+}
+.nav-icon {
+  transition: transform 450ms var(--ease-soft), background-color 350ms var(--ease-soft), opacity 350ms var(--ease-soft);
+}
+.nav-icon:hover {
+  transform: translateY(-2px) scale(1.04);
+  transition-delay: 75ms;
+}
+.social a {
+  transition: transform 450ms var(--ease-soft), color 350ms var(--ease-soft), border-color 350ms var(--ease-soft), background-color 350ms var(--ease-soft);
+}
+.social a:hover {
+  transform: translateY(-2px);
+}
+.faq summary {
+  transition: color 350ms var(--ease-soft);
+}
+
+/* ===== Scroll reveals: services.js adds .motion only when motion is allowed, so content is never hidden without it ===== */
+html.motion .reveal {
+  transition: opacity 800ms var(--ease-soft), transform 800ms var(--ease-soft);
+}
+html.motion .reveal:not(.is-in) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-icon,
+  .nav-icon:hover,
+  .social a,
+  .social a:hover {
+    transition: none;
+    transform: none;
+  }
 }

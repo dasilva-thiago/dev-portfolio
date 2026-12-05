@@ -1,19 +1,19 @@
 <svg class="art" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <rect class="art-bg" width="480" height="300"/>
   <rect class="art-card" x="36" y="32" width="230" height="236" rx="14"/>
-  <text class="art-title" x="58" y="70">Cardápio</text>
+  <text class="art-title" x="58" y="70">{{a:menu}}</text>
   <line class="art-rule" x1="58" y1="86" x2="244" y2="86"/>
-  <text class="art-ink" x="58" y="118">Pastel</text>
+  <text class="art-ink" x="58" y="118">{{a:food1}}</text>
   <line class="art-dots" x1="112" y1="114" x2="196" y2="114"/>
-  <text class="art-num" x="204" y="118">8,00</text>
-  <text class="art-ink" x="58" y="152">Coxinha</text>
+  <text class="art-num" x="204" y="118">{{a:price1}}</text>
+  <text class="art-ink" x="58" y="152">{{a:food2}}</text>
   <line class="art-dots" x1="124" y1="148" x2="196" y2="148"/>
-  <text class="art-num" x="204" y="152">7,00</text>
-  <text class="art-ink" x="58" y="186">Caldo de cana</text>
+  <text class="art-num" x="204" y="152">{{a:price2}}</text>
+  <text class="art-ink" x="58" y="186">{{a:food3}}</text>
   <line class="art-dots" x1="166" y1="182" x2="196" y2="182"/>
-  <text class="art-num" x="204" y="186">6,00</text>
+  <text class="art-num" x="204" y="186">{{a:price3}}</text>
   <rect class="art-accent" x="58" y="214" width="112" height="26" rx="13"/>
-  <text class="art-on-accent" x="72" y="231">Pedir agora</text>
+  <text class="art-on-accent" x="72" y="231">{{a:order}}</text>
   <rect class="art-card" x="296" y="46" width="148" height="148" rx="12"/>
   <g class="art-qr">
     <path d="M314 64h36v36h-36zM390 64h36v36h-36zM314 140h36v36h-36z"/>

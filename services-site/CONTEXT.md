@@ -4,7 +4,7 @@ Documento de passagem para continuar o desenvolvimento desta página. O README c
 
 ## Objetivo
 
-Página de vendas em PT-BR para conseguir clientes de freelance, separada do portfólio principal (dasilva-thiago.dev), que fala com recrutadores.
+Página de vendas (PT-BR em `/`, com versões em inglês em `/en` e espanhol em `/es`) para conseguir clientes de freelance, separada do portfólio principal (dasilva-thiago.dev), que fala com recrutadores.
 
 - Meta imediata: faturar ao menos R$ 100/mês (o custo da assinatura do Claude). O ideal é passar disso.
 - Público: donos de pequenos negócios e comércio local (fase 2 do plano) e clientes que chegam pelo Workana, 99Freelas e Fiverr. São pessoas leigas, que quase sempre abrem a página **pelo celular** a partir de um link de proposta, WhatsApp ou Instagram.

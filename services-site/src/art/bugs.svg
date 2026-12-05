@@ -8,8 +8,8 @@
   <rect class="art-warn-mark" x="60" y="114" width="300" height="24" rx="4"/>
   <text class="art-term-strike" x="64" y="131">TypeError: total is undefined</text>
   <line class="art-term-strike-line" x1="64" y1="127" x2="352" y2="127"/>
-  <text class="art-term-muted" x="64" y="168">$ git commit -m "fix: calcula total"</text>
+  <text class="art-term-muted" x="64" y="168">$ git commit -m "{{a:commit}}"</text>
   <path class="art-term-ok" d="M66 199l6 6 12-12"/>
-  <text class="art-term-ok-text" x="94" y="206">servidor no ar · 200 OK</text>
+  <text class="art-term-ok-text" x="94" y="206">{{a:serverUp}}</text>
   <rect class="art-term-cursor" x="64" y="226" width="10" height="16"/>
 </svg>

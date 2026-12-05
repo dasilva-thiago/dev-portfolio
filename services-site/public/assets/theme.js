@@ -8,6 +8,17 @@
     if (saved === "true" || (saved === null && prefersDark)) root.classList.add("dark-mode");
     if (localStorage.getItem("highContrast") === "true") root.classList.add("high-contrast");
   } catch (e) {}
+  // "/" is the Portuguese page. A stored choice, or on a first visit an English or Spanish browser, goes to /en or /es,
+  // like the portfolio's first-visit redirect. The page stays hidden while it is replaced.
+  if (location.pathname === "/" || location.pathname === "/index.html") {
+    var preferred = null;
+    try { preferred = localStorage.getItem("lang"); } catch (e) {}
+    if (!preferred) preferred = (navigator.language || "").slice(0, 2);
+    if (preferred === "en" || preferred === "es") {
+      root.setAttribute("data-redirecting", "");
+      location.replace("/" + preferred + location.hash);
+    }
+  }
   if (root.hasAttribute("data-landing")) {
     var lang = null;
     try { lang = localStorage.getItem("lang"); } catch (e) {}
