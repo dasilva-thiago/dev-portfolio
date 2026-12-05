@@ -8,7 +8,7 @@ import profile from "~/shared/assets/img/profile-about.webp";
 import { SITE } from "~/shared/config/site";
 import { useLocalizedPath, useT } from "~/shared/i18n/useT";
 import { Rich } from "~/shared/lib/Rich";
-import { useSectionFade } from "~/shared/lib/useSectionFade";
+import { useMotion } from "~/shared/lib/motion";
 import { Icon } from "~/shared/ui/Icon";
 import { SectionHeading } from "~/shared/ui/SectionHeading";
 import { SECTION, SECTION_BLOCK } from "~/shared/ui/section";
@@ -20,19 +20,22 @@ const COPY =
 const GROUP_LABEL = "text-[12px] font-semibold uppercase tracking-[0.07em] text-muted";
 
 // Each entry hangs from the rail by a small ring; the current role's ring is filled.
-const RAIL = "relative ml-[5px] border-l border-line";
+const RAIL = "relative ml-[5px]";
 const STOP =
   "relative pl-5 before:absolute before:-left-[6px] before:top-[17px] before:size-[11px] before:rounded-full before:border-2 before:border-link before:content-['']";
 
 function Timeline({ entries, linkTo }: { entries: ExperienceEntry[]; linkTo?: (id: string) => string }) {
   return (
-    <ol className={RAIL}>
+    <div className={`timeline ${RAIL}`}>
+      <span aria-hidden="true" className="timeline-rail absolute inset-y-0 left-0 w-px origin-top bg-line" />
+      <ol className="m-0 list-none p-0">
       {entries.map((entry) => (
-        <li key={entry.id} className={`${STOP} ${entry.id === FEATURED_EXPERIENCE ? "before:bg-fill" : "before:bg-page"}`}>
+        <li key={entry.id} className={`timeline-stop ${STOP} ${entry.id === FEATURED_EXPERIENCE ? "before:bg-fill" : "before:bg-page"}`}>
           <ExperienceCard entry={entry} variant="row" to={linkTo?.(entry.id)} />
         </li>
       ))}
-    </ol>
+      </ol>
+    </div>
   );
 }
 
@@ -40,7 +43,39 @@ export function AboutSection() {
   const { t } = useT();
   const localize = useLocalizedPath();
   const section = useRef<HTMLElement>(null);
-  useSectionFade(section);
+  // The rails draw downward and each entry slides in after them; the featured role rises on its own.
+  useMotion(section, ({ gsap }) => {
+    const root = section.current;
+    if (!root) return;
+    root.querySelectorAll(".timeline").forEach((list) => {
+      const trigger = { trigger: list, start: "top 85%", once: true };
+      gsap.from(list.querySelector(".timeline-rail"), {
+        scrollTrigger: trigger,
+        scaleY: 0,
+        duration: 1.1,
+        ease: "expo.out",
+        clearProps: "all",
+      });
+      gsap.from(list.querySelectorAll(".timeline-stop"), {
+        scrollTrigger: trigger,
+        opacity: 0,
+        x: -16,
+        duration: 0.7,
+        stagger: 0.09,
+        delay: 0.15,
+        ease: "expo.out",
+        clearProps: "all",
+      });
+    });
+    gsap.from("#current-experience", {
+      scrollTrigger: { trigger: "#current-experience", start: "top 88%", once: true },
+      opacity: 0,
+      y: 40,
+      duration: 0.9,
+      ease: "expo.out",
+      clearProps: "all",
+    });
+  });
 
   return (
     <section id="about" className={`${SECTION} ${SECTION_BLOCK} cursor-default`} ref={section}>

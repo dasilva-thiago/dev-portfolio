@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Link } from "react-router";
 import { useLocalizedPath, useResources, useT } from "~/shared/i18n/useT";
 import { AccessButton, GithubButton } from "~/shared/ui/ProjectLinks";
@@ -47,6 +48,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const localize = useLocalizedPath();
   const key = `projects.${project.slug}` as const;
   const { variant } = project;
+  const media = useRef<HTMLDivElement>(null);
   const article = useResources().projects[project.slug].article;
   const galleriesCopy = "galleries" in article ? article.galleries : undefined;
   const slides: CardSlide[] = (project.cardSlides ?? []).flatMap(([g, i]) => {
@@ -59,11 +61,11 @@ export function ProjectCard({ project }: { project: Project }) {
     <article
       data-slug={project.slug}
       className={
-        `relative flex w-full cursor-pointer flex-col overflow-hidden rounded-2xl text-inherit ${CARD[variant]} ` +
+        `group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-2xl text-inherit ${CARD[variant]} ` +
         "transition-[transform,box-shadow,border-color] duration-[350ms] hover:-translate-y-1.5 hover:border-link/40"
       }
     >
-      <div className={`w-full overflow-hidden ${IMAGE[variant]}`}>
+      <div ref={media} className={`w-full overflow-hidden ${IMAGE[variant]}`}>
         {slides.length > 0 ? (
           <CardCarousel slides={slides} />
         ) : (
@@ -73,7 +75,10 @@ export function ProjectCard({ project }: { project: Project }) {
             width={project.cardImage.width}
             height={project.cardImage.height}
             loading="lazy"
-            className={`block size-full ${project.cardFit === "contain" ? "object-contain" : "object-cover"}`}
+            className={
+              `block size-full ${project.cardFit === "contain" ? "object-contain" : "object-cover"} ` +
+              "transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            }
           />
         )}
       </div>
@@ -85,6 +90,9 @@ export function ProjectCard({ project }: { project: Project }) {
         <h3 className={`mb-2.5 ${TITLE[variant]}`}>
           <Link
             to={localize(projectPath(project.slug))}
+            viewTransition
+            // Only the clicked card's image morphs into the project cover.
+            onClick={() => media.current?.style.setProperty("view-transition-name", "project-cover")}
             className="text-inherit after:absolute after:inset-0 after:z-[1] after:content-['']"
           >
             {t(`${key}.title`)}

@@ -14,7 +14,7 @@ const BACK_LINK =
 // (z-99) and the navbar (z-100) so it stays clickable after the page scrolls past its top.
 export function BackLink({ to, label }: { to: string; label: string }) {
   return (
-    <Link to={to} className={BACK_LINK}>
+    <Link to={to} viewTransition className={BACK_LINK}>
       <Icon icon={faArrowLeft} />
       <span>{label}</span>
     </Link>

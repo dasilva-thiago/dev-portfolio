@@ -3,16 +3,14 @@ import { PROJECTS } from "~/entities/project/model/projects";
 import { ProjectCard } from "~/entities/project/ui/ProjectCard";
 import { useT } from "~/shared/i18n/useT";
 import { useMotion } from "~/shared/lib/motion";
-import { useSectionFade } from "~/shared/lib/useSectionFade";
 import { SectionHeading } from "~/shared/ui/SectionHeading";
 import { SECTION, SECTION_BLOCK } from "~/shared/ui/section";
 
 export function ProjectsShowcase() {
   const { t } = useT();
   const section = useRef<HTMLElement>(null);
-  useSectionFade(section);
 
-  useMotion(section, ({ gsap }) => {
+  useMotion(section, ({ gsap, ScrollTrigger }) => {
     const root = section.current;
     if (!root) return;
     gsap.from(["h2", ".section-subtitle"], {
@@ -23,6 +21,13 @@ export function ProjectsShowcase() {
       stagger: 0.14,
       ease: "power2.out",
       clearProps: "all",
+    });
+    // Cards rise in reading order, row by row, as each row enters the viewport.
+    ScrollTrigger.batch(root.querySelectorAll(".project-cell"), {
+      start: "top 88%",
+      once: true,
+      onEnter: (cells) =>
+        gsap.from(cells, { opacity: 0, y: 40, duration: 0.8, stagger: 0.1, ease: "expo.out", clearProps: "all" }),
     });
   });
 
@@ -39,19 +44,19 @@ export function ProjectsShowcase() {
       {/* Featured full width, then a wide secondary card beside the first compact one, then three compact cards. */}
       <div className="grid grid-cols-12 gap-6 max-bp600:gap-5">
         {featured.map((project) => (
-          <div key={project.slug} className="col-span-12 flex">
+          <div key={project.slug} className="project-cell col-span-12 flex">
             <ProjectCard project={project} />
           </div>
         ))}
         {secondary.map((project) => (
-          <div key={project.slug} className="col-span-7 flex max-bp1024:col-span-12">
+          <div key={project.slug} className="project-cell col-span-7 flex max-bp1024:col-span-12">
             <ProjectCard project={project} />
           </div>
         ))}
         {compact.map((project, i) => (
           <div
             key={project.slug}
-            className={`flex max-bp740:col-span-12 ${i === 0 ? "col-span-5 max-bp1024:col-span-6" : "col-span-4 max-bp1024:col-span-6"}`}
+            className={`project-cell flex max-bp740:col-span-12 ${i === 0 ? "col-span-5 max-bp1024:col-span-6" : "col-span-4 max-bp1024:col-span-6"}`}
           >
             <ProjectCard project={project} />
           </div>

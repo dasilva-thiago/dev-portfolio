@@ -36,7 +36,7 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
             <div
               data-nav-hero
               className={
-                "relative h-[clamp(220px,48vh,480px)] w-full overflow-hidden bg-surface " +
+                "relative h-[clamp(220px,48vh,480px)] w-full overflow-hidden bg-surface [view-transition-name:project-cover] " +
                 "after:pointer-events-none after:absolute after:inset-0 after:content-[''] hc:after:hidden " +
                 "after:bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--background-color)_15%,transparent)_0%,transparent_25%,transparent_45%,color-mix(in_srgb,var(--background-color)_65%,transparent)_75%,var(--background-color)_100%)]"
               }
