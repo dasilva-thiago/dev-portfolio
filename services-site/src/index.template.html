@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="{{t:meta.htmlLang}}" data-locale="{{LOCALE}}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{{t:meta.title}}</title>
+    <meta name="description" content="{{t:meta.description}}">
+    <link rel="canonical" href="{{URL}}">
+    {{ALTERNATES}}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{t:meta.title}}">
+    <meta property="og:description" content="{{t:meta.ogDescription}}">
+    <meta property="og:url" content="{{URL}}">
+    <meta property="og:image" content="https://services.dasilva-thiago.dev/assets/img/eduAssets_banner-for-card.webp">
+    <meta property="og:locale" content="{{t:meta.ogLocale}}">
+    <meta name="theme-color" content="#faf6ec">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="preload" href="/assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/syne-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="/assets/theme.js"></script>
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/assets/services.css">
+    <script src="/assets/site.js" defer></script>
+    <script src="/assets/services.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{{t:skip}}</a>
+    {{NAV}}
+    <main id="main" class="services">
+
+      <section class="hero" aria-labelledby="titulo">
+        <div class="hero-text">
+          <h1 id="titulo">{{t:hero.h1Before}}<em>{{t:hero.h1Em}}</em>{{t:hero.h1After}}</h1>
+          <p class="hero-sub">{{t:hero.sub}}</p>
+          <div class="cta-row">
+            {{CTA:primary:hero.cta:topic}}
+            <a class="btn btn-secondary" href="#servicos">{{t:hero.secondary}}</a>
+          </div>
+          <div class="proof">
+            <p class="chip"><span class="mark">{{t:hero.chip}}</span></p>
+            <p class="trust">{{icon:school}} {{t:hero.trust}}</p>
+          </div>
+        </div>
+        <img class="hero-img" src="/assets/img/eduassets-escola.webp" alt="{{t:hero.alt}}" width="480" height="1066" fetchpriority="high">
+      </section>
+
+      <section class="reveal" aria-labelledby="antes-titulo">
+        <h2 class="section-label" id="antes-titulo">{{t:swap.title}}</h2>
+        <ul class="swap">
+          <li><span class="swap-from">{{icon:paper}} {{t:swap.items.0.0}}</span>{{icon:arrow}}<span class="swap-to">{{icon:server}} {{t:swap.items.0.1}}</span></li>
+          <li><span class="swap-from">{{icon:table}} {{t:swap.items.1.0}}</span>{{icon:arrow}}<span class="swap-to">{{icon:chart}} {{t:swap.items.1.1}}</span></li>
+          <li><span class="swap-from">{{icon:store}} {{t:swap.items.2.0}}</span>{{icon:arrow}}<span class="swap-to">{{icon:whatsapp}} {{t:swap.items.2.1}}</span></li>
+        </ul>
+      </section>
+
+      <section id="servicos" class="reveal" aria-labelledby="servicos-titulo">
+        <h2 class="section-label" id="servicos-titulo">{{t:services.title}}</h2>
+        <ul class="services-grid">
+          {{SERVICE:sistemas}}
+          {{SERVICE:planilhas}}
+          {{SERVICE:sites}}
+          {{SERVICE:comercio-local}}
+          {{SERVICE:apps-script}}
+          {{SERVICE:bugs}}
+        </ul>
+        <p class="note">{{t:services.note}}</p>
+      </section>
+
+      <section class="reveal" aria-labelledby="projetos-titulo">
+        <h2 class="section-label" id="projetos-titulo">{{t:projects.title}}</h2>
+        <ul class="projects" tabindex="0" aria-label="{{t:projects.aria}}">
+          <li>
+            <a href="{{PORTFOLIO}}/projects/eduassets" target="_blank" rel="noopener noreferrer">
+              <img src="/assets/img/eduAssets_banner-for-card.webp" alt="" width="600" height="338" loading="lazy">
+              <span class="project-badge">{{t:projects.items.0.badge}}</span>
+              <strong>{{t:projects.items.0.title}}</strong>
+              <span>{{t:projects.items.0.text}}</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{PORTFOLIO}}/projects/aviation-safety" target="_blank" rel="noopener noreferrer">
+              <img src="/assets/img/Aviation_Safety_Project_screenshot.webp" alt="" width="600" height="256" loading="lazy">
+              <span class="project-badge">{{t:projects.items.1.badge}}</span>
+              <strong>{{t:projects.items.1.title}}</strong>
+              <span>{{t:projects.items.1.text}}</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{PORTFOLIO}}/projects/buenos-aires-explorer" target="_blank" rel="noopener noreferrer">
+              <img src="/assets/img/BAexp_screenshot.webp" alt="" width="600" height="229" loading="lazy">
+              <span class="project-badge">{{t:projects.items.2.badge}}</span>
+              <strong>{{t:projects.items.2.title}}</strong>
+              <span>{{t:projects.items.2.text}}</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{PORTFOLIO}}/projects/parkschool-alpr" target="_blank" rel="noopener noreferrer">
+              <img src="/assets/img/parkschool-alpr.webp" alt="" width="600" height="338" loading="lazy">
+              <span class="project-badge">{{t:projects.items.3.badge}}</span>
+              <strong>{{t:projects.items.3.title}}</strong>
+              <span>{{t:projects.items.3.text}}</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="reveal band-soft" aria-labelledby="como-titulo">
+        <h2 class="section-label" id="como-titulo">{{t:steps.title}}</h2>
+        <ol class="steps">
+          <li>{{icon:comments}}<strong>{{t:steps.items.0.0}}</strong><span>{{t:steps.items.0.1}}</span></li>
+          <li>{{icon:fileSignature}}<strong>{{t:steps.items.1.0}}</strong><span>{{t:steps.items.1.1}}</span></li>
+          <li>{{icon:rocket}}<strong>{{t:steps.items.2.0}}</strong><span>{{t:steps.items.2.1}}</span></li>
+        </ol>
+      </section>
+
+      <section class="faq reveal" aria-labelledby="faq-titulo">
+        <h2 class="section-label" id="faq-titulo">{{t:faq.title}}</h2>
+        <details><summary>{{t:faq.items.0.0}}</summary><p>{{t:faq.items.0.1}}</p></details>
+        <details><summary>{{t:faq.items.1.0}}</summary><p>{{t:faq.items.1.1}}</p></details>
+        <details><summary>{{t:faq.items.2.0}}</summary><p>{{t:faq.items.2.1}}</p></details>
+      </section>
+    </main>
+
+    <footer class="band-blue">
+      <section class="final" aria-labelledby="final-titulo">
+        <h2 id="final-titulo">{{t:final.title}}</h2>
+        <p>{{t:final.text}}</p>
+        <div class="cta-row">
+          {{CTA:primary:final.cta:topic}}
+        </div>
+        {{SOCIAL}}
+      </section>
+      <p class="foot">Thiago da Silva · <a href="{{PORTFOLIO}}">{{t:foot.portfolio}}</a> · <a href="https://cv.dasilva-thiago.dev/{{LOCALE}}">{{t:foot.cv}}</a></p>
+    </footer>
+    <div class="sticky-cta">{{CTA:sticky:sticky:topic}}</div>
+  </body>
+</html>
