@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Thiago da Silva · Sistemas, automações e sites</title>
+    <meta name="description" content="Sistemas web, automação de planilhas, sites e correção de bugs para pequenos negócios, com preço fechado antes de começar.">
+    <link rel="canonical" href="https://services.dasilva-thiago.dev/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Thiago da Silva · Sistemas, automações e sites">
+    <meta property="og:description" content="Menos trabalho manual, mais tempo para o seu negócio. Preço fechado antes de começar.">
+    <meta property="og:url" content="https://services.dasilva-thiago.dev/">
+    <meta property="og:image" content="https://services.dasilva-thiago.dev/assets/img/servicos/hero.webp">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="preload" href="/assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/syne-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="/assets/theme.js"></script>
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/assets/services.css">
+    <script src="/assets/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
+    {{NAV}}
+    <main id="main" class="services">
+
+      <section class="hero" aria-labelledby="titulo">
+        <div class="hero-text">
+          <p class="chip">desenvolvedor freelancer · atendo todo o Brasil</p>
+          <h1 id="titulo">Menos trabalho manual. <em>Mais tempo</em> para o seu negócio.</h1>
+          <p class="hero-sub">Sistemas, automações e sites sob medida, com preço fechado antes de começar.</p>
+          <div class="cta-row">
+            {{CTA:primary:Pedir orçamento:um orçamento}}
+            <a class="btn" href="#servicos">Ver serviços</a>
+          </div>
+          <p class="trust">{{icon:school}} Meu sistema eduAssets está em uso numa escola estadual de SP</p>
+        </div>
+        <img class="hero-img" src="/assets/img/servicos/hero.webp" alt="Ilustração de um sistema no notebook, um gráfico e uma conversa de WhatsApp no celular" width="960" height="600">
+      </section>
+
+      <section aria-labelledby="antes-titulo">
+        <h2 class="section-label" id="antes-titulo">O que muda no seu dia a dia</h2>
+        <ul class="swap">
+          <li><span class="swap-from">{{icon:paper}} Controle no papel</span>{{icon:arrow}}<span class="swap-to">{{icon:server}} Sistema online</span></li>
+          <li><span class="swap-from">{{icon:table}} Planilha feita à mão</span>{{icon:arrow}}<span class="swap-to">{{icon:chart}} Relatório automático</span></li>
+          <li><span class="swap-from">{{icon:store}} Sem presença online</span>{{icon:arrow}}<span class="swap-to">{{icon:whatsapp}} Clientes no WhatsApp</span></li>
+        </ul>
+      </section>
+
+      <section id="servicos" aria-labelledby="servicos-titulo">
+        <h2 class="section-label" id="servicos-titulo">Serviços</h2>
+        <ul class="services-grid">
+          {{SERVICE:sistemas:Sistema sob medida:Estoque, agendamentos, cadastros e relatórios em um só lugar.:900}}
+          {{SERVICE:planilhas:Automação de planilhas:Excel e CSV juntos, limpos e com relatório pronto.:150}}
+          {{SERVICE:sites:Site ou landing page:Bonito no celular e com botão direto para o seu WhatsApp.:400}}
+          {{SERVICE:comercio-local:Comércio local:Cardápio digital com QR code e perfil no Google.:150}}
+          {{SERVICE:apps-script:Google Planilhas:Scripts, e-mails e PDFs automáticos na sua planilha.:120}}
+          {{SERVICE:bugs:Correção de erros:Seu sistema ou site travou? Encontro a causa e corrijo.:80}}
+        </ul>
+        <p class="note">Valores de referência. O preço final vem fechado na proposta, antes de começar.</p>
+      </section>
+
+      <section aria-labelledby="projetos-titulo">
+        <h2 class="section-label" id="projetos-titulo">Projetos reais</h2>
+        <ul class="projects" tabindex="0" aria-label="Projetos, deslize para ver mais">
+          <li>
+            <a href="https://www.dasilva-thiago.dev/pt/projects/eduassets" target="_blank" rel="noopener noreferrer">
+              <img src="/assets/img/eduAssets_banner-for-card.webp" alt="" width="600" height="338" loading="lazy">
+              <span class="project-badge">1.971+ empréstimos</span>
+              <strong>Sistema de patrimônio escolar</strong>
+              <span>Em uso todos os dias numa escola estadual</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.dasilva-thiago.dev/pt/projects/aviation-safety" target="_blank" rel="noopener noreferrer">
+              <img src="/assets/img/Aviation_Safety_Project_screenshot.webp" alt="" width="600" height="256" loading="lazy">
+              <span class="project-badge">Python + Power BI</span>
+              <strong>Planilhas viram dashboard</strong>
+              <span>Dados limpos automaticamente e em gráficos</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.dasilva-thiago.dev/pt/projects/buenos-aires-explorer" target="_blank" rel="noopener noreferrer">
+              <img src="/assets/img/BAexp_screenshot.webp" alt="" width="600" height="229" loading="lazy">
+              <span class="project-badge">App para Windows</span>
+              <strong>Roteiros em mapa</strong>
+              <span>Mapa interativo, distâncias e PDF</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.dasilva-thiago.dev/pt/projects/parkschool-alpr" target="_blank" rel="noopener noreferrer">
+              <img src="/assets/img/parkschool-alpr.webp" alt="" width="600" height="338" loading="lazy">
+              <span class="project-badge">Visão computacional</span>
+              <strong>Leitura de placas</strong>
+              <span>Placas lidas a partir de imagens</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="como-titulo">
+        <h2 class="section-label" id="como-titulo">Como funciona</h2>
+        <ol class="steps">
+          <li>{{icon:comments}}<strong>Você conta o problema</strong><span>Por WhatsApp ou e-mail</span></li>
+          <li>{{icon:fileSignature}}<strong>Recebe a proposta</strong><span>Prazo e preço fechados</span></li>
+          <li>{{icon:rocket}}<strong>Recebe funcionando</strong><span>Com suporte depois da entrega</span></li>
+        </ol>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-titulo">
+        <h2 class="section-label" id="faq-titulo">Dúvidas comuns</h2>
+        <details><summary>Quanto tempo leva?</summary><p>Ajustes: poucos dias. Sites: 1 a 2 semanas. O prazo vem escrito na proposta.</p></details>
+        <details><summary>Como pago?</summary><p>Metade no início e metade na entrega, por Pix.</p></details>
+        <details><summary>Vou ficar dependente de você?</summary><p>Não. Você recebe tudo, inclusive o código, organizado e documentado.</p></details>
+      </section>
+
+      <section class="final" aria-labelledby="final-titulo">
+        <h2 id="final-titulo">Vamos conversar?</h2>
+        <p>Resposta rápida e orçamento sem compromisso.</p>
+        <div class="cta-row">
+          {{CTA:primary:Chamar agora:um orçamento}}
+        </div>
+        {{SOCIAL}}
+      </section>
+
+      <p class="foot">Thiago da Silva · <a href="https://www.dasilva-thiago.dev/pt">Portfólio</a> · <a href="https://cv.dasilva-thiago.dev/pt">Currículo</a></p>
+    </main>
+    <div class="sticky-cta">{{CTA:sticky:Orçamento grátis:um orçamento}}</div>
+  </body>
+</html>
