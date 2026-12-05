@@ -83,11 +83,11 @@ export function Hero() {
           </div>
 
           <div className="hero-description animate-fade-up [animation-delay:420ms] motion-reduce:animate-none flex flex-col items-start border-l border-line pl-10 max-bp1024:border-l-0 max-bp1024:pl-0">
-            <span className="hero-greeting inline-flex items-center gap-2 rounded-full border border-link/40 bg-link/8 px-3 py-1 text-[13px] font-semibold text-link">
-              <span className="size-1.5 shrink-0 rounded-full bg-link" aria-hidden="true" />
-              {t("hero.availability")}
-            </span>
-            <p className="mt-5 max-w-[46ch] text-[1.075rem] leading-[1.75] text-muted max-bp600:text-[1rem] max-bp600:leading-[1.7]">
+            {/* Availability as a highlighter stroke, the same marker the figures below use. */}
+            <p className="hero-greeting text-[15.5px] font-semibold text-text">
+              <span className="bg-[linear-gradient(transparent_58%,color-mix(in_srgb,var(--fill-color)_50%,transparent)_58%)] px-0.5 hc:bg-none hc:underline hc:decoration-link hc:underline-offset-4">{t("hero.availability")}</span>
+            </p>
+            <p className="mt-4 max-w-[46ch] text-[1.075rem] leading-[1.75] text-muted max-bp600:text-[1rem] max-bp600:leading-[1.7]">
               {withFigures(t("hero.description"))}
             </p>
             <p className="mt-3 font-semibold text-link">{t("hero.location")}</p>

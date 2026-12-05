@@ -74,10 +74,18 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
                     ))}
                   </ul>
                   {/* Below 1025px the stack shrinks to one mono paragraph so the article starts sooner. */}
-                  <p className="hidden font-[family-name:var(--font-mono)] text-[12.5px] leading-[1.7] tracking-[0.03em] text-accent max-bp1024:block">
+                  <p className="hidden font-[family-name:var(--font-mono)] text-[13px] font-medium leading-[1.75] text-text max-bp1024:block">
                     {project.tech.map((name, i) => (
                       <span key={name}>
-                        {i > 0 ? " · " : null}
+                        {/* Real spaces around the dot give the line its break points. */}
+                        {i > 0 ? (
+                          <>
+                            {" "}
+                            <span className="text-fill hc:text-link" aria-hidden="true">
+                              ·
+                            </span>{" "}
+                          </>
+                        ) : null}
                         <span className="whitespace-nowrap">{name}</span>
                       </span>
                     ))}
