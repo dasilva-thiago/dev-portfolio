@@ -53,7 +53,7 @@ export function SkillsSection() {
       </SectionHeading>
 
       <p className={`${GROUP_LABEL} mb-4 text-muted`}>{t("sections.skills.consolidated")}</p>
-      <div className="skills-icon-grid mb-9 grid grid-cols-4 gap-2.5 max-bp600:gap-2">
+      <div className="skills-icon-grid mb-10 grid grid-cols-4 gap-2.5 max-bp1024:grid-cols-3 max-bp600:grid-cols-2 max-bp600:gap-2">
         {CONSOLIDATED_SKILLS.map((skill) => (
           <SkillIconCard key={skill.id} skill={skill} />
         ))}
@@ -71,7 +71,7 @@ export function SkillsSection() {
           </p>
           <p className="text-[14px] font-medium text-muted">{t("sections.skills.evolvingDescription")}</p>
         </div>
-        <div className="grid grid-cols-4 gap-2.5 max-bp600:gap-2">
+        <div className="grid grid-cols-4 gap-2.5 max-bp1024:grid-cols-3 max-bp600:grid-cols-2 max-bp600:gap-2">
           {EVOLVING_SKILLS.map((skill) => (
             <SkillIconCard key={skill.id} skill={skill} learning />
           ))}
