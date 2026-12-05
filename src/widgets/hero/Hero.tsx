@@ -47,7 +47,7 @@ export function Hero() {
 
   return (
     <section
-      className={`hero-section ${SECTION} flex min-h-[calc(100svh-110px)] cursor-default items-center max-bp1024:min-h-[calc(100svh-90px)] max-bp600:mb-0 max-bp600:min-h-0 max-bp600:pb-10 max-bp600:pt-[78px]`}
+      className={`hero-section ${SECTION} relative flex min-h-[calc(100svh-110px)] cursor-default items-center max-bp1024:min-h-[calc(100svh-90px)] max-bp600:mb-0 max-bp600:min-h-0 max-bp600:pb-10 max-bp600:pt-[78px]`}
     >
       <div className="mx-auto w-full max-w-[1200px]">
         <h1 className="animate-fade-up motion-reduce:animate-none whitespace-nowrap font-[family-name:var(--font-hero)] text-[clamp(44px,8.6vw,128px)] font-bold leading-[0.98] tracking-[-0.035em] text-text max-bp600:text-[11.5vw] hc:text-link hc:[-webkit-text-fill-color:var(--link-color)]">
@@ -109,6 +109,14 @@ export function Hero() {
           </div>
         </div>
       </div>
+
+      {/* Discreet scroll cue: a hairline with an amber segment sliding down, wide screens only. */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-7 left-1/2 hidden h-12 w-px -translate-x-1/2 animate-fade-up overflow-hidden bg-line [animation-delay:900ms] motion-reduce:animate-none bp1024:block"
+      >
+        <span className="absolute inset-x-0 top-0 h-3 animate-scroll-cue bg-link motion-reduce:animate-none" />
+      </span>
     </section>
   );
 }
