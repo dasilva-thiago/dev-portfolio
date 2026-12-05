@@ -5,7 +5,7 @@
 //   {{NAV}} / {{SOCIAL}}            nav pill and social icons, copied from cv-site/public/index.html
 //   {{icon:name}}                   inline Font Awesome SVG (see ICONS below)
 //   {{CTA:variant:label:topic}}     contact button (WhatsApp when WHATSAPP is set, email otherwise)
-//   {{SERVICE:img:title:text:price}} service card
+//   {{SERVICE:art:title:text:price}} service card; `art` names an inline SVG in src/art/
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,9 +48,12 @@ function cta(variant, label, topic) {
   return `<a class="${cls}" href="${contactHref(topic)}"${external}>${icon(WHATSAPP ? "whatsapp" : "email")} ${label}</a>`;
 }
 
-function service(img, title, text, price) {
+// Service art is inline SVG so it follows the light, dark and high-contrast tokens (classes styled in services.css).
+const art = (name) => readFileSync(join(root, "src", "art", `${name}.svg`), "utf8").trim();
+
+function service(name, title, text, price) {
   return `<li class="service">
-            <img src="/assets/img/servicos/${img}.webp" alt="" width="960" height="600" loading="lazy">
+            ${art(name)}
             <div class="service-body">
               <h3>${title}</h3>
               <p>${text}</p>

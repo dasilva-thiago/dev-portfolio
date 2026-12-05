@@ -1,0 +1,33 @@
+<svg class="art" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <rect class="art-bg" width="480" height="300"/>
+  <rect class="art-card" x="44" y="30" width="392" height="240" rx="14"/>
+  <text class="art-title" x="68" y="66">Estoque</text>
+  <rect class="art-accent" x="350" y="48" width="64" height="26" rx="13"/>
+  <text class="art-on-accent" x="363" y="65">+ Item</text>
+  <line class="art-rule" x1="44" y1="88" x2="436" y2="88"/>
+  <text class="art-head" x="68" y="112">ITEM</text>
+  <text class="art-head" x="250" y="112">QTD</text>
+  <text class="art-head" x="330" y="112">STATUS</text>
+  <g class="art-row">
+    <text class="art-ink" x="68" y="146">Notebook</text>
+    <text class="art-num" x="250" y="146">24</text>
+    <rect class="art-ok-soft" x="330" y="132" width="44" height="20" rx="10"/>
+    <text class="art-ok-text" x="342" y="146">ok</text>
+  </g>
+  <line class="art-rule" x1="68" y1="160" x2="412" y2="160"/>
+  <g class="art-row">
+    <text class="art-ink" x="68" y="186">Projetor</text>
+    <text class="art-num" x="250" y="186">6</text>
+    <rect class="art-ok-soft" x="330" y="172" width="44" height="20" rx="10"/>
+    <text class="art-ok-text" x="342" y="186">ok</text>
+  </g>
+  <line class="art-rule" x1="68" y1="200" x2="412" y2="200"/>
+  <g class="art-row">
+    <text class="art-ink" x="68" y="226">Tablet</text>
+    <text class="art-num" x="250" y="226">3</text>
+    <rect class="art-warn-soft" x="330" y="212" width="58" height="20" rx="10"/>
+    <text class="art-warn-text" x="340" y="226">baixo</text>
+  </g>
+  <line class="art-rule" x1="68" y1="240" x2="412" y2="240"/>
+  <rect class="art-muted-bar" x="68" y="252" width="90" height="6" rx="3"/>
+</svg>

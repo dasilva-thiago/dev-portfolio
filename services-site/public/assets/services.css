@@ -1,17 +1,20 @@
 /* Services page. Mobile first; base tokens, fonts, nav and buttons come from site.css (shared with cv-site). */
 
 :root {
+  --accent-secondary: #1e4a7a;
   --wa: #157a46;
   --wa-hover: #11653a;
   --on-wa: #ffffff;
   --card-radius: 16px;
 }
 html.dark-mode {
+  --accent-secondary: #8db4e0;
   --wa: #25a35f;
   --wa-hover: #2bb86c;
   --on-wa: #0d1f14;
 }
 html.high-contrast {
+  --accent-secondary: #ffffff;
   --wa: var(--fill-color);
   --wa-hover: var(--fill-color);
   --on-wa: var(--on-fill);
@@ -114,11 +117,16 @@ html.high-contrast .hero h1 em {
   flex: none;
   color: var(--link-color);
 }
+/* A real photo of eduAssets in use at the school, cropped to the monitor and the hands on the keyboard. */
 .hero-img {
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 55%;
   border-radius: 20px;
   border: 1px solid var(--border-color);
+  box-shadow: 0 18px 40px var(--shadow-dark-md);
 }
 
 /* Before → after */
@@ -143,6 +151,15 @@ html.high-contrast .hero h1 em {
 }
 .swap li > .icon {
   color: var(--link-color);
+}
+/* "Before" reads as crossed out, "after" carries the weight. */
+.swap-from {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--muted-color) 55%, transparent);
+  text-decoration-thickness: 1.5px;
+}
+.swap-to {
+  font-size: 16px;
 }
 .swap-from,
 .swap-to {
@@ -183,11 +200,20 @@ html.high-contrast .hero h1 em {
   border-radius: var(--card-radius);
   background: var(--white-color);
 }
-.service img {
+.service .art {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 2 / 1;
+  border-bottom: 1px solid var(--border-color);
+}
+.service {
+  transition: transform 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+.service:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--link-color) 45%, var(--border-color));
+  box-shadow: 0 14px 30px var(--shadow-dark-sm);
 }
 .service-body {
   display: flex;
@@ -328,10 +354,38 @@ html.high-contrast .hero h1 em {
   border-bottom: 1px solid var(--border-color);
 }
 .faq summary {
-  padding: 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
   cursor: pointer;
+  list-style: none;
   color: var(--text-color);
+  font-size: 17px;
   font-weight: 600;
+  transition: color 150ms ease-out;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+/* Plus sign drawn in CSS; it turns into a minus when the answer is open. */
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(var(--link-color), var(--link-color)) center / 14px 2px no-repeat,
+    linear-gradient(var(--link-color), var(--link-color)) center / 2px 14px no-repeat;
+  transition: transform 200ms ease-out;
+}
+.faq details[open] summary::after {
+  transform: rotate(90deg);
+  background: linear-gradient(var(--link-color), var(--link-color)) center / 14px 2px no-repeat;
+}
+.faq summary:hover {
+  color: var(--link-color);
 }
 .faq details p {
   margin: 0 0 16px;
@@ -385,6 +439,58 @@ html.high-contrast .hero h1 em {
   box-shadow: 0 -6px 20px var(--shadow-dark-md);
 }
 
+/* Section titles: real headings in the display face instead of small mono labels. */
+.services h2.section-label {
+  display: block;
+  margin: 0 0 22px;
+  color: var(--text-color);
+  font-family: var(--font-hero);
+  font-size: clamp(26px, 6vw, 38px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+.services h2.section-label::after {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--fill-color);
+}
+
+/* Pressed state for every button and the project cards. */
+.services .btn,
+.sticky-cta .btn {
+  transition: transform 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
+}
+.services .btn:active,
+.sticky-cta .btn:active {
+  transform: scale(0.97);
+}
+.projects a {
+  transition: transform 200ms ease-out, border-color 200ms ease-out;
+}
+.projects a:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--link-color) 45%, var(--border-color));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service,
+  .projects a,
+  .services .btn,
+  .faq summary::after {
+    transition: none;
+  }
+  .service:hover,
+  .projects a:hover {
+    transform: none;
+  }
+}
+
 /* Tablets and up */
 @media (min-width: 700px) {
   .services {
@@ -395,6 +501,9 @@ html.high-contrast .hero h1 em {
   }
   .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .service .art {
+    aspect-ratio: 16 / 10;
   }
   .swap {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -436,8 +545,11 @@ html.high-contrast .hero h1 em {
 /* Desktop */
 @media (min-width: 1000px) {
   .hero {
-    grid-template-columns: 1.05fr 1fr;
-    gap: 48px;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 56px;
+  }
+  .hero-img {
+    aspect-ratio: 1 / 1;
   }
   .services-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -448,4 +560,172 @@ html.high-contrast .hero h1 em {
   .projects img {
     height: 150px;
   }
+}
+
+/* Service art: inline SVG mini-interfaces drawn from the page tokens, so every theme repaints them. */
+.art text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.art .art-title {
+  font-family: var(--font-hero);
+  font-size: 17px;
+  font-weight: 700;
+  fill: var(--text-color);
+}
+.art-bg {
+  fill: color-mix(in srgb, var(--fill-color) 14%, var(--background-color));
+}
+.art-card {
+  fill: var(--white-color);
+  stroke: var(--border-color);
+  stroke-width: 1.5;
+}
+.art-card-fill {
+  fill: var(--white-color);
+}
+.art-frame {
+  fill: var(--text-color);
+}
+.art-head-fill {
+  fill: color-mix(in srgb, var(--text-color) 6%, var(--white-color));
+}
+.art-rule {
+  stroke: var(--border-color);
+  stroke-width: 1;
+}
+.art-dots {
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+}
+.art .art-head {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  fill: var(--muted-color);
+}
+.art-ink,
+.art-num {
+  fill: var(--text-color);
+}
+.art .art-ink {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+}
+.art-raw {
+  fill: var(--muted-color);
+}
+.art-ink-bar {
+  fill: var(--text-color);
+}
+.art-muted-bar {
+  fill: color-mix(in srgb, var(--muted-color) 35%, transparent);
+}
+.art-accent {
+  fill: var(--fill-color);
+}
+.art-on-accent {
+  fill: var(--on-fill);
+  font-weight: 500;
+}
+.art-blue {
+  fill: var(--accent-secondary);
+}
+.art-blue-soft {
+  fill: color-mix(in srgb, var(--accent-secondary) 22%, var(--white-color));
+}
+.art-wa {
+  fill: var(--wa);
+}
+.art-on-wa {
+  fill: var(--on-wa);
+}
+.art-on-wa-stroke {
+  fill: none;
+  stroke: var(--on-wa);
+  stroke-width: 2;
+}
+.art-ok-soft {
+  fill: color-mix(in srgb, var(--wa) 16%, var(--white-color));
+}
+.art-ok-text {
+  fill: var(--wa);
+  font-weight: 500;
+}
+.art-warn-soft {
+  fill: color-mix(in srgb, var(--fill-color) 30%, var(--white-color));
+}
+.art-warn-text {
+  fill: var(--link-color);
+  font-weight: 500;
+}
+.art-arrow,
+.art-stroke,
+.art-check {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art-arrow {
+  stroke: var(--link-color);
+}
+.art-stroke {
+  stroke: var(--muted-color);
+  stroke-width: 2;
+}
+.art-check {
+  stroke: var(--wa);
+}
+.art-qr {
+  fill: var(--text-color);
+}
+.art-qr .art-qr-hole {
+  fill: var(--white-color);
+}
+/* The terminal stays dark in every theme, like a real one. */
+.art-term {
+  fill: #16130d;
+}
+.art-term-dot {
+  fill: #4a4230;
+}
+.art .art-term-muted {
+  fill: #b5ac95;
+}
+.art .art-term-strike {
+  fill: #f3eedf;
+}
+.art-term-strike-line {
+  stroke: #f3eedf;
+  stroke-width: 1.5;
+}
+.art-warn-mark {
+  fill: color-mix(in srgb, #e8b84a 30%, transparent);
+}
+.art-term-ok {
+  fill: none;
+  stroke: #25a35f;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art .art-term-ok-text {
+  fill: #25a35f;
+}
+.art-term-cursor {
+  fill: #e8b84a;
+}
+html.high-contrast .art-bg,
+html.high-contrast .art-head-fill,
+html.high-contrast .art-blue-soft,
+html.high-contrast .art-ok-soft,
+html.high-contrast .art-warn-soft {
+  fill: #000000;
+}
+html.high-contrast .art-term {
+  fill: #000000;
+  stroke: #ffffff;
 }

@@ -1,0 +1,26 @@
+<svg class="art" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <rect class="art-bg" width="480" height="300"/>
+  <rect class="art-card" x="36" y="32" width="230" height="236" rx="14"/>
+  <text class="art-title" x="58" y="70">Cardápio</text>
+  <line class="art-rule" x1="58" y1="86" x2="244" y2="86"/>
+  <text class="art-ink" x="58" y="118">Pastel</text>
+  <line class="art-dots" x1="112" y1="114" x2="196" y2="114"/>
+  <text class="art-num" x="204" y="118">8,00</text>
+  <text class="art-ink" x="58" y="152">Coxinha</text>
+  <line class="art-dots" x1="124" y1="148" x2="196" y2="148"/>
+  <text class="art-num" x="204" y="152">7,00</text>
+  <text class="art-ink" x="58" y="186">Caldo de cana</text>
+  <line class="art-dots" x1="166" y1="182" x2="196" y2="182"/>
+  <text class="art-num" x="204" y="186">6,00</text>
+  <rect class="art-accent" x="58" y="214" width="112" height="26" rx="13"/>
+  <text class="art-on-accent" x="72" y="231">Pedir agora</text>
+  <rect class="art-card" x="296" y="46" width="148" height="148" rx="12"/>
+  <g class="art-qr">
+    <path d="M314 64h36v36h-36zM390 64h36v36h-36zM314 140h36v36h-36z"/>
+    <path class="art-qr-hole" d="M320 70h24v24h-24zM396 70h24v24h-24zM320 146h24v24h-24z"/>
+    <path d="M326 76h12v12h-12zM402 76h12v12h-12zM326 152h12v12h-12z"/>
+    <path d="M358 64h8v8h-8zM370 76h8v8h-8zM358 88h8v8h-8zM358 108h8v8h-8zM370 108h8v8h-8zM382 108h8v8h-8zM314 108h8v8h-8zM326 120h8v8h-8zM338 108h8v8h-8zM406 108h8v8h-8zM418 120h8v8h-8zM394 120h8v8h-8zM358 128h8v8h-8zM370 140h8v8h-8zM382 152h8v8h-8zM358 164h8v8h-8zM394 140h8v8h-8zM418 140h8v8h-8zM406 152h8v8h-8zM394 164h8v8h-8zM418 168h8v8h-8zM370 168h8v8h-8z"/>
+  </g>
+  <path class="art-accent" d="M370 206c-15 0-26 11-26 25 0 19 26 41 26 41s26-22 26-41c0-14-11-25-26-25z"/>
+  <circle class="art-card-fill" cx="370" cy="231" r="9"/>
+</svg>

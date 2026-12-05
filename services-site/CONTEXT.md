@@ -30,18 +30,18 @@ Regras que valem daqui em diante:
 
 ## Estrutura atual da página
 
-1. Topo: chip, título, subtítulo, CTA "Pedir orçamento" + "Ver serviços", linha de confiança e ilustração `hero.webp` (notebook, gráfico e WhatsApp).
+1. Topo: chip, título, subtítulo, CTA "Pedir orçamento" + "Ver serviços", linha de confiança e foto real do eduAssets em uso na escola (`eduassets-escola.webp`).
 2. "O que muda no seu dia a dia": 3 pares antes → depois com ícones.
-3. Serviços: 6 cards com ilustração, frase, preço e botão "Quero".
+3. Serviços: 6 cards com mini-interface em SVG, frase, preço e botão "Quero".
 
-   | Serviço | A partir de | Ilustração |
+   | Serviço | A partir de | Arte (`src/art/`) |
    |---|---|---|
-   | Sistema sob medida | R$ 900 | sistemas.webp |
-   | Automação de planilhas | R$ 150 | planilhas.webp |
-   | Site ou landing page | R$ 400 | sites.webp |
-   | Comércio local (cardápio com QR code, perfil no Google) | R$ 150 | comercio-local.webp |
-   | Google Planilhas (Apps Script) | R$ 120 | apps-script.webp |
-   | Correção de erros | R$ 80 | bugs.webp |
+   | Sistema sob medida | R$ 900 | sistemas.svg |
+   | Automação de planilhas | R$ 150 | planilhas.svg |
+   | Site ou landing page | R$ 400 | sites.svg |
+   | Comércio local (cardápio com QR code, perfil no Google) | R$ 150 | comercio-local.svg |
+   | Google Planilhas (Apps Script) | R$ 120 | apps-script.svg |
+   | Correção de erros | R$ 80 | bugs.svg |
 
 4. Projetos reais: 4 cards (eduAssets, Aviation Safety/Power BI, Buenos Aires Explorer, ParkSchool ALPR) com link para o portfólio. No celular eles deslizam para o lado; no tablet ficam em 2 colunas e no desktop em 4.
 5. Como funciona: 3 passos com ícone.
@@ -56,7 +56,7 @@ Os preços vêm da tabela de referência dos modelos de proposta: `Valor = horas
 - Site estático, no mesmo padrão do `cv-site/`: projeto Vercel separado, Root Directory `services-site`, Framework "Other", Output `public`, sem build na Vercel.
 - `public/index.html` é **gerado**. Edite `src/index.template.html` e rode `node services-site/tools/build.mjs`. O build injeta a nav e as redes do `cv-site`, os ícones Font Awesome em SVG inline e os botões de contato.
 - `public/assets/services.css` é o CSS da página. `site.css`, `site.js`, `theme.js` e as fontes são copiados do `cv-site` (temas claro, escuro e alto contraste).
-- `tools/illustrations.py` (Pillow) gera as ilustrações em `public/assets/img/servicos/`. São ilustrações sem texto, em WebP 960x600, com menos de 10 KB cada.
+- Cada card de serviço mostra uma mini-interface em SVG inline (`src/art/<nome>.svg`), desenhada com os tokens da página, então acompanha os temas claro, escuro e alto contraste. Elas substituíram as ilustrações genéricas geradas pelo Pillow (removidas em 2026-12-05). O topo usa uma foto real do eduAssets em uso na escola.
 - A CSP é rígida (só recursos do próprio site), então nada de CDN, Google Fonts ou scripts de terceiros sem ajustar o `vercel.json`.
 - A página **é indexada**, ao contrário do `cv-site`.
 
