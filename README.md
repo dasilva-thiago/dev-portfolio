@@ -145,7 +145,7 @@ src/
 scripts/         build post-processing (CSP hashes, 404 page, sitemap) and its tests
 static/          files copied as-is: robots.txt and the stable share images (og/, images/)
 tests/           Playwright specs (e2e/), static host used by the tests, visual baseline tools
-docs/            architecture notes and the README screenshots
+docs/            README screenshots
 cv-site/         resume subdomain (cv.dasilva-thiago.dev): data, page generator and static output
 server/          legacy email API kept in the repository; not part of the static deployment
 ```

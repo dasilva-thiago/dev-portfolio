@@ -14,8 +14,6 @@ live in `public/assets/services.css`. Project images are copies of `src/shared/a
 Unlike `cv-site`, this page **is indexed** (no `noindex`), because it should be found by clients. It keeps
 the same strict Content-Security-Policy: every script, style, font and image is served from the site itself.
 
-See `CONTEXT.md` for the goal, design decisions and open items.
-
 It follows the portfolio's design: the same light, dark ("ink-blue night") and high-contrast themes, the 60-30-10
 split (paper, ink blue, amber; the WhatsApp green on the contact buttons is the one page-only exception), a language
 menu in the nav, a first-visit redirect from `/` to `/en` or `/es` for English or Spanish browsers (a choice made in
