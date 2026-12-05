@@ -8,6 +8,7 @@ import { SITE } from "~/shared/config/site";
 import { useLocalizedPath, useT } from "~/shared/i18n/useT";
 import { Icon } from "~/shared/ui/Icon";
 import { SECTION } from "~/shared/ui/section";
+import { HeroFigure } from "./HeroFigure";
 import { Typewriter } from "./Typewriter";
 
 const SOCIAL_ICON =
@@ -24,17 +25,16 @@ const PRIMARY_BUTTON = `${BUTTON} border-fill bg-fill text-on-fill hover:shadow-
 
 const OUTLINE_BUTTON = `${BUTTON} cursor-pointer border-link bg-transparent font-[inherit] text-link hover:bg-link/8 hover:shadow-[0_8px_24px_var(--shadow-link-sm)]`;
 
-// Wraps the figures of the eduAssets sentence (195, 286, 1,971 / 1.971 / 1971) so they read as data;
+// Wraps the figures of the eduAssets sentence (195, 286, 1,971 / 1.971 / 1971) so they read as data and count up;
 // the sentence itself is rendered exactly as translated.
 function withFigures(text: string) {
   return text.split(/(\d[\d.,]*\d|\d)/).map((part, i) =>
     i % 2 === 1 ? (
-      <span
+      <HeroFigure
         key={i}
+        value={part}
         className="hero-figure font-[family-name:var(--font-mono)] font-medium tabular-nums text-text bg-[linear-gradient(transparent_60%,color-mix(in_srgb,var(--fill-color)_42%,transparent)_60%)] px-px hc:bg-none hc:text-link"
-      >
-        {part}
-      </span>
+      />
     ) : (
       part
     ),
@@ -50,20 +50,25 @@ export function Hero() {
       className={`hero-section ${SECTION} flex min-h-[calc(100svh-110px)] cursor-default items-center max-bp1024:min-h-[calc(100svh-90px)] max-bp600:min-h-0 max-bp600:pb-10 max-bp600:pt-[78px]`}
     >
       <div className="mx-auto w-full max-w-[1200px]">
-        <h1 className="animate-fade-up [animation-delay:100ms] motion-reduce:animate-none whitespace-nowrap font-[family-name:var(--font-hero)] text-[clamp(44px,8.6vw,128px)] font-bold leading-[0.98] tracking-[-0.035em] text-text max-bp600:text-[11.5vw] hc:text-link hc:[-webkit-text-fill-color:var(--link-color)]">
+        <h1 className="animate-fade-up motion-reduce:animate-none whitespace-nowrap font-[family-name:var(--font-hero)] text-[clamp(44px,8.6vw,128px)] font-bold leading-[0.98] tracking-[-0.035em] text-text max-bp600:text-[11.5vw] hc:text-link hc:[-webkit-text-fill-color:var(--link-color)]">
           {t("hero.title")}
         </h1>
 
-        <div className="mt-10 grid grid-cols-[1.15fr_1fr] gap-x-16 gap-y-8 border-t border-line pt-9 max-bp1024:grid-cols-1 max-bp600:mt-6 max-bp600:pt-6">
+        {/* The rule draws itself from the left right after the name lands; the two columns follow it. */}
+        <span
+          aria-hidden="true"
+          className="mt-10 block h-px origin-left animate-draw bg-line [animation-delay:120ms] motion-reduce:animate-none max-bp600:mt-6"
+        />
+        <div className="grid grid-cols-[1.15fr_1fr] gap-x-16 gap-y-8 pt-9 max-bp1024:grid-cols-1 max-bp600:pt-6">
           <div className="flex flex-col items-start">
-            <p className="hero-subtitle animate-fade-up [animation-delay:350ms] motion-reduce:animate-none text-[clamp(22px,2.4vw,32px)] font-semibold italic leading-[1.25] tracking-[0.2px] text-muted max-bp600:text-[min(5.4vw,24px)]">
+            <p className="hero-subtitle animate-fade-up [animation-delay:220ms] motion-reduce:animate-none text-[clamp(22px,2.4vw,32px)] font-semibold italic leading-[1.25] tracking-[0.2px] text-muted max-bp600:text-[min(5.4vw,24px)]">
               <Typewriter />
             </p>
-            <p className="hero-stack animate-fade-up [animation-delay:425ms] motion-reduce:animate-none mt-3 font-[family-name:var(--font-mono)] text-[15px] tracking-[0.04em] text-link max-bp480:text-[13px]">
+            <p className="hero-stack animate-fade-up [animation-delay:280ms] motion-reduce:animate-none mt-3 font-[family-name:var(--font-mono)] text-[15px] tracking-[0.04em] text-link max-bp480:text-[13px]">
               {t("hero.stack")}
             </p>
 
-            <div className="hero-buttons animate-fade-up [animation-delay:500ms] motion-reduce:animate-none mt-8 flex flex-wrap gap-3 max-bp600:mt-6 max-bp600:grid max-bp600:w-full max-bp600:grid-cols-2 max-bp600:gap-2.5">
+            <div className="hero-buttons animate-fade-up [animation-delay:340ms] motion-reduce:animate-none mt-8 flex flex-wrap gap-3 max-bp600:mt-6 max-bp600:grid max-bp600:w-full max-bp600:grid-cols-2 max-bp600:gap-2.5">
               <Link to={localize(projectPath("eduassets"))} className={`${PRIMARY_BUTTON} max-bp600:col-span-2`}>
                 <Icon icon={faBriefcase} />
                 <span>{t("hero.cta")}</span>
@@ -77,7 +82,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="hero-description animate-fade-up [animation-delay:600ms] motion-reduce:animate-none flex flex-col items-start border-l border-line pl-10 max-bp1024:border-l-0 max-bp1024:pl-0">
+          <div className="hero-description animate-fade-up [animation-delay:420ms] motion-reduce:animate-none flex flex-col items-start border-l border-line pl-10 max-bp1024:border-l-0 max-bp1024:pl-0">
             <span className="hero-greeting inline-flex items-center gap-2 rounded-full border border-link/40 bg-link/8 px-3 py-1 text-[13px] font-semibold text-link">
               <span className="size-1.5 shrink-0 rounded-full bg-link" aria-hidden="true" />
               {t("hero.availability")}
