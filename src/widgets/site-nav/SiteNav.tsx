@@ -39,10 +39,10 @@ const SEPARATOR = "mx-1 h-[22px] w-px shrink-0 bg-line";
 
 const MOBILE_ICON =
   "flex size-[38px] cursor-pointer items-center justify-center rounded-full border border-line bg-transparent text-[15px] text-text " +
-  "transition-[background-color,color] duration-150 hover:bg-text/10 hover:text-link";
+  "transition-[background-color,color] duration-[350ms] ease-soft hover:bg-text/10 hover:text-link";
 
 const MOBILE_ROW =
-  "flex w-full items-center gap-3.5 rounded-[10px] px-4 py-3 text-[16px] text-text transition-[background-color,color] duration-150 " +
+  "flex w-full items-center gap-3.5 rounded-[10px] px-4 py-3 text-[16px] text-text transition-[background-color,color] duration-[350ms] ease-soft " +
   "hover:bg-link/8 hover:text-link";
 
 const DIVIDER = "my-2 h-px bg-line";
@@ -91,7 +91,7 @@ export function SiteNav({ floating = false }: { floating?: boolean }) {
       <nav
         aria-label={t("a11y.mainNavigation")}
         className={
-          "z-[100] flex justify-center transition-opacity duration-300 max-bp1024:hidden " +
+          "z-[100] flex justify-center transition-opacity duration-300 ease-soft max-bp1024:hidden " +
           "in-[.scrolled-past-hero]:pointer-events-none in-[.scrolled-past-hero]:opacity-0 " +
           "peer-hover:pointer-events-auto peer-hover:opacity-100 in-[.scrolled-past-hero]:hover:pointer-events-auto in-[.scrolled-past-hero]:hover:opacity-100 " +
           (floating ? "pointer-events-none fixed inset-x-0 top-[25px]" : "sticky top-[25px] mb-[15px]")
@@ -177,7 +177,7 @@ export function SiteNav({ floating = false }: { floating?: boolean }) {
                 key={labelKey}
                 ref={index === 0 ? firstLink : undefined}
                 to={localize(`/${hash}`)}
-                className={`${MOBILE_ROW} font-medium [&_svg]:text-muted [&_svg]:transition-colors [&_svg]:duration-150 hover:[&_svg]:text-link`}
+                className={`${MOBILE_ROW} font-medium [&_svg]:text-muted [&_svg]:transition-colors [&_svg]:duration-[350ms] ease-soft hover:[&_svg]:text-link`}
                 onClick={close}
               >
                 <Icon icon={icon} />

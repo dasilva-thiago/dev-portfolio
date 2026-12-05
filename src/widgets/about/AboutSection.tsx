@@ -93,7 +93,7 @@ export function AboutSection() {
               className={
                 "mt-[15px] size-[175px] shrink-0 rounded-full border-2 border-link/50 object-cover " +
                 "shadow-[0_0_0_3px_var(--background-color),0_0_0_5px_color-mix(in_srgb,var(--link-color)_40%,transparent),0_20px_60px_var(--shadow-link-md)] " +
-                "transition-[transform,box-shadow] duration-[400ms] hover:-translate-y-1 " +
+                "transition-[transform,box-shadow] duration-[400ms] ease-soft hover:-translate-y-1 " +
                 "hover:shadow-[0_0_0_3px_var(--background-color),0_0_0_5px_color-mix(in_srgb,var(--link-color)_40%,transparent),0_20px_60px_var(--shadow-link-lg)]"
               }
             />
@@ -121,7 +121,7 @@ export function AboutSection() {
 
           <Link
             to={localize(EXPERIENCE_PATH)}
-            className="mt-2 inline-flex items-center gap-2 self-start text-[14px] font-semibold text-link no-underline transition-[gap] duration-150 hover:gap-3 max-bp740:self-center"
+            className="mt-2 inline-flex items-center gap-2 self-start text-[14px] font-semibold text-link no-underline transition-[gap] duration-[350ms] ease-soft hover:gap-3 max-bp740:self-center"
           >
             <span>{t("about.featured.all")}</span>
             <Icon icon={faArrowRight} />

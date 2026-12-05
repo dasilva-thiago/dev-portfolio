@@ -42,6 +42,9 @@
   --color-social-border: var(--social-icon-border);
   --color-social-bg: var(--social-icon-bg);
 
+  /* Hover and state transitions: slow out, no snap. */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
   --animate-cursor-blink: cursor-blink 0.75s step-end infinite;
   --animate-spin-fast: spin-fast 0.7s linear infinite;
 

@@ -2,7 +2,7 @@ import { useT } from "~/shared/i18n/useT";
 import { SEDUC_GALLERY } from "../model/experience";
 
 const FRAME = "relative m-0 overflow-hidden rounded-xl border border-line bg-surface";
-const IMAGE = "block size-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none";
+const IMAGE = "block size-full object-cover transition-transform duration-500 ease-soft group-hover:scale-[1.03] motion-reduce:transition-none";
 
 // Mosaic for the current role: the eduAssets banner across the top and the three portrait photos taken at the
 // school below it, each cropped to the same 3:4 box with a short caption.

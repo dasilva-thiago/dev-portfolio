@@ -23,7 +23,7 @@ function NotFoundContent() {
         <p className="max-w-[460px] font-medium leading-[1.65] text-muted">{t("notFound.text")}</p>
         <Link
           to={localize("/")}
-          className="mt-2 rounded-lg border-2 border-fill bg-fill px-4 py-1.5 text-[1rem] text-on-fill transition-[transform,filter] duration-100 hover:-translate-y-1 hover:brightness-90"
+          className="mt-2 rounded-lg border-2 border-fill bg-fill px-4 py-1.5 text-[1rem] text-on-fill transition-[transform,filter] duration-[350ms] ease-soft hover:-translate-y-1 hover:brightness-90"
         >
           {t("notFound.home")}
         </Link>

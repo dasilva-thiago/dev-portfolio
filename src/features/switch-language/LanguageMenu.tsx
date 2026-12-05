@@ -8,7 +8,7 @@ import { useSwitchLanguage } from "./useSwitchLanguage";
 
 const OPTION =
   "flex cursor-pointer items-center justify-center rounded-full bg-transparent p-0 opacity-50 " +
-  "transition-[background-color,opacity] duration-150 hover:bg-text/10 hover:opacity-100";
+  "transition-[background-color,opacity] duration-[350ms] ease-soft hover:bg-text/10 hover:opacity-100";
 
 export function LanguageMenu() {
   const { t, locale } = useT();

@@ -13,11 +13,11 @@ import { SECTION, SECTION_BLOCK } from "~/shared/ui/section";
 
 const CV_BUTTON =
   "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-link bg-transparent px-4 py-2.5 font-[family-name:var(--font-body)] text-[15px] font-semibold leading-none text-link " +
-  "transition-[transform,box-shadow,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:bg-link/8 hover:shadow-[0_8px_24px_var(--shadow-link-sm)] active:translate-y-0 active:scale-[0.98]";
+  "transition-[transform,box-shadow,background-color] duration-[350ms] ease-soft hover:-translate-y-0.5 hover:bg-link/8 hover:shadow-[0_8px_24px_var(--shadow-link-sm)] active:translate-y-0 active:scale-[0.98]";
 
 const CHANNEL =
   "inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-[18px] text-text no-underline " +
-  "transition-[transform,color,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-link hover:text-link active:translate-y-0 active:scale-95";
+  "transition-[transform,color,border-color] duration-[350ms] ease-soft hover:-translate-y-0.5 hover:border-link hover:text-link active:translate-y-0 active:scale-95";
 
 export function ContactSection() {
   const { t } = useT();

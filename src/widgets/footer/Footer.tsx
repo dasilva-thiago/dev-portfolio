@@ -5,7 +5,7 @@ import { Icon } from "~/shared/ui/Icon";
 import { SECTION } from "~/shared/ui/section";
 
 const LINK =
-  "text-muted transition-colors duration-200 hover:text-link";
+  "text-muted transition-colors duration-[350ms] ease-soft hover:text-link";
 
 export function Footer() {
   return (

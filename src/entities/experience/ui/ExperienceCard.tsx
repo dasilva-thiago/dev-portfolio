@@ -21,8 +21,8 @@ const BOX: Record<NonNullable<ExperienceCardProps["variant"]>, string> = {
 };
 
 const LINKED: Record<NonNullable<ExperienceCardProps["variant"]>, string> = {
-  card: "transition-[border-color,box-shadow,transform] duration-[150ms,150ms,300ms] hover:-translate-y-1",
-  row: "transition-[background-color,transform] duration-200 ease-out hover:translate-x-1",
+  card: "transition-[border-color,box-shadow,transform] duration-[350ms,350ms,450ms] ease-soft hover:-translate-y-1",
+  row: "transition-[background-color,transform] duration-[350ms] ease-soft hover:translate-x-1 hover:delay-75",
 };
 
 export function ExperienceCard({ entry, to, variant = "card" }: ExperienceCardProps) {
@@ -40,7 +40,7 @@ export function ExperienceCard({ entry, to, variant = "card" }: ExperienceCardPr
         <p className="mb-0.5 text-[18px] font-semibold text-text">{t(`${key}.title`)}</p>
         <p className="text-[14px] font-semibold text-muted">{t(`${key}.place`)}</p>
         {to ? (
-          <p className="mt-[7px] inline-flex items-center gap-[5px] text-[11px] font-semibold text-link transition-[gap] duration-150 group-hover:gap-2">
+          <p className="mt-[7px] inline-flex items-center gap-[5px] text-[11px] font-semibold text-link transition-[gap] duration-[350ms] ease-soft group-hover:gap-2">
             <Icon icon={faArrowRight} /> <span>{t("about.seeMore")}</span>
           </p>
         ) : null}

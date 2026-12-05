@@ -13,12 +13,12 @@ import { Typewriter } from "./Typewriter";
 
 const SOCIAL_ICON =
   "inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-social-border bg-social-bg text-[1.05rem] text-social " +
-  "transition-[transform,color,border-color,background-color] duration-200 ease-out " +
+  "transition-[transform,color,border-color,background-color] duration-[350ms] ease-soft " +
   "hover:-translate-y-0.5 hover:border-link hover:bg-link hover:text-surface active:translate-y-0 active:scale-95";
 
 const BUTTON =
   "inline-flex items-center justify-center gap-2 rounded-lg border-2 px-4 py-2.5 text-center text-[15px] font-semibold leading-[1.15] no-underline " +
-  "transition-[transform,box-shadow,background-color,color] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] " +
+  "transition-[transform,box-shadow,background-color,color] duration-[350ms] ease-soft hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] " +
   "max-bp600:gap-1.5 max-bp600:px-2 max-bp600:py-3 max-bp600:text-[14px] max-bp360:text-[13px]";
 
 const PRIMARY_BUTTON = `${BUTTON} border-fill bg-fill text-on-fill hover:shadow-[0_8px_24px_var(--shadow-link-md)]`;

@@ -138,7 +138,7 @@ export function ContactForm() {
         disabled={status === "submitting"}
         className={
           "flex h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 bg-fill font-[family-name:var(--font-body)] text-[15px] font-semibold tracking-[0.3px] text-on-fill " +
-          "transition-all duration-200 enabled:hover:-translate-y-px enabled:hover:shadow-[0_4px_12px_var(--shadow-link-btn)] enabled:hover:brightness-90 " +
+          "transition-all duration-[350ms] ease-soft enabled:hover:-translate-y-px enabled:hover:shadow-[0_4px_12px_var(--shadow-link-btn)] enabled:hover:brightness-90 " +
           "disabled:cursor-not-allowed disabled:opacity-65"
         }
       >

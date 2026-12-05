@@ -10,7 +10,7 @@ import { Icon } from "~/shared/ui/Icon";
 
 const BUTTON =
   "inline-flex items-center gap-2 rounded-lg border-2 px-3.5 py-[7px] text-[0.95rem] font-semibold no-underline " +
-  "transition-[transform,box-shadow,filter] duration-150 hover:-translate-y-0.5";
+  "transition-[transform,box-shadow,filter] duration-[350ms] ease-soft hover:-translate-y-0.5";
 
 // The current role, shown in full in the About section: what the job is, the eduAssets photos and the links to
 // the project and to the rest of the career.

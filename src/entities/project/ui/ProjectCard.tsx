@@ -62,7 +62,7 @@ export function ProjectCard({ project }: { project: Project }) {
       data-slug={project.slug}
       className={
         `group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-2xl text-inherit ${CARD[variant]} ` +
-        "transition-[transform,box-shadow,border-color] duration-[350ms] hover:-translate-y-1.5 hover:border-link/40"
+        "transition-[transform,box-shadow,border-color] duration-500 ease-soft hover:-translate-y-1 hover:delay-75 hover:border-link/40"
       }
     >
       <div ref={media} className={`w-full overflow-hidden ${IMAGE[variant]}`}>

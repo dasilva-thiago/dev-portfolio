@@ -22,7 +22,7 @@ import { SiteNav } from "~/widgets/site-nav/SiteNav";
 
 const BUTTON =
   "inline-flex items-center gap-2 rounded-lg border-2 px-3.5 py-[7px] text-[0.95rem] font-semibold no-underline " +
-  "transition-[transform,box-shadow,filter] duration-150 hover:-translate-y-0.5";
+  "transition-[transform,box-shadow,filter] duration-[350ms] ease-soft hover:-translate-y-0.5";
 const FILL_BUTTON = `${BUTTON} border-fill bg-fill text-on-fill hover:shadow-[0_8px_24px_var(--shadow-link-md)] hover:brightness-95`;
 const OUTLINE_BUTTON = `${BUTTON} border-link bg-transparent text-link hover:text-text hover:shadow-[0_8px_24px_var(--shadow-link-sm)]`;
 
