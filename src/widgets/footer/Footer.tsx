@@ -10,7 +10,7 @@ const LINK =
 export function Footer() {
   return (
     <footer
-      className={`${SECTION} flex cursor-default flex-row-reverse items-center justify-between gap-4 border-t border-line py-8 text-[14px] font-medium text-muted max-bp740:flex-col max-bp740:text-center`}
+      className={`${SECTION} band-blue !mb-0 flex cursor-default flex-row-reverse items-center justify-between gap-4 border-t border-line py-8 text-[14px] font-medium text-muted max-bp740:flex-col max-bp740:text-center`}
     >
       <div className="flex justify-center gap-5 text-[20px]">
         <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={LINK}>

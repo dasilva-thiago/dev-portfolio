@@ -25,7 +25,7 @@ export function FeaturedExperience() {
     <article
       id="current-experience"
       aria-labelledby="current-experience-title"
-      className="mt-16 grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] items-start gap-10 rounded-2xl border border-line bg-surface p-8 shadow-[0_8px_32px_var(--shadow-dark-sm)] max-bp1024:gap-8 max-bp850:grid-cols-1 max-bp480:p-5"
+      className="mt-16 grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] items-start gap-10 rounded-2xl border border-line bg-[color-mix(in_srgb,var(--accent-secondary)_9%,var(--white-color))] p-8 shadow-[0_8px_32px_var(--shadow-dark-sm)] max-bp1024:gap-8 max-bp850:grid-cols-1 max-bp480:p-5"
     >
       <div className="min-w-0">
         <div className="flex items-start gap-3">

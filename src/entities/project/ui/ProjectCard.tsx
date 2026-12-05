@@ -26,7 +26,7 @@ const IMAGE: Record<Variant, string> = {
 
 const INFO: Record<Variant, string> = {
   featured:
-    "bg-[color-mix(in_srgb,var(--link-color)_6%,var(--white-color))] px-10 pb-10 pt-9 bp1024:justify-center max-bp740:px-6 max-bp740:pb-8 max-bp740:pt-[26px]",
+    "bg-[color-mix(in_srgb,var(--accent-secondary)_9%,var(--white-color))] px-10 pb-10 pt-9 bp1024:justify-center max-bp740:px-6 max-bp740:pb-8 max-bp740:pt-[26px]",
   secondary: "px-8 pb-8 pt-7 max-bp740:px-[22px] max-bp740:pb-7 max-bp740:pt-6",
   compact: "px-7 pb-7 pt-6 max-bp740:px-[22px] max-bp740:pb-7 max-bp740:pt-6",
 };

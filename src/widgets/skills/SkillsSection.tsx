@@ -47,7 +47,7 @@ export function SkillsSection() {
   });
 
   return (
-    <section id="skills" className={`${SECTION} ${SECTION_BLOCK} cursor-default`} ref={section}>
+    <section id="skills" className={`${SECTION} ${SECTION_BLOCK} band-soft border-t-0 cursor-default`} ref={section}>
       <SectionHeading subtitle={t("sections.skills.description")} subtitleClassName="skills-description">
         {t("sections.skills.title")}
       </SectionHeading>

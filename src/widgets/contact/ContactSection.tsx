@@ -40,7 +40,7 @@ export function ContactSection() {
   });
 
   return (
-    <section id="contact" className={`${SECTION} ${SECTION_BLOCK} cursor-default`} ref={section}>
+    <section id="contact" className={`${SECTION} ${SECTION_BLOCK} band-blue !mb-0 border-t-0 cursor-default`} ref={section}>
       <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-16 max-bp1024:gap-10 max-bp850:grid-cols-1">
         <div>
           <SectionHeading className="!mb-6">{t("sections.contact.title")}</SectionHeading>

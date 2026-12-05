@@ -128,3 +128,63 @@ body.high-contrast {
     --shadow-light-sm: transparent;
     --shadow-light-md: transparent;
 }
+
+/* 60-30-10: paper is the 60, ink blue the 30, amber the 10.
+   .band-blue is a solid ink-blue block (contact + footer); .band-soft a faint blue wash (skills).
+   Both redefine the tokens for their subtree and bleed to the viewport edges. */
+.band-blue,
+.band-soft {
+    background-color: var(--background-color);
+    box-shadow: 0 0 0 100vmax var(--background-color);
+    clip-path: inset(0 -100vmax);
+}
+
+.band-blue {
+    --background-color: #1e4a7a;
+    --white-color: color-mix(in srgb, #1e4a7a 70%, #231f16);
+    --text-color: #faf6ec;
+    --muted-color: color-mix(in srgb, #faf6ec 80%, #1e4a7a);
+    --border-color: color-mix(in srgb, #faf6ec 30%, #1e4a7a);
+    --border-strong: color-mix(in srgb, #faf6ec 48%, #1e4a7a);
+    --link-color: #f2b01e;
+    --fill-color: #f2b01e;
+    --on-fill: #231f16;
+    --accent-secondary: #8db4e0;
+    --social-icon-color: var(--muted-color);
+    --social-icon-bg: transparent;
+    --shadow-link-focus: rgba(242, 176, 30, 0.25);
+    color: var(--text-color);
+}
+
+.band-soft {
+    --background-color: color-mix(in srgb, #1e4a7a 8%, #faf6ec);
+}
+
+html.dark-mode .band-blue {
+    --background-color: color-mix(in srgb, #8db4e0 13%, #0e1621);
+    --white-color: color-mix(in srgb, #8db4e0 20%, #0e1621);
+    --text-color: #f3eedf;
+    --muted-color: #aab4c1;
+    --border-color: color-mix(in srgb, #8db4e0 30%, #0e1621);
+    --border-strong: color-mix(in srgb, #8db4e0 45%, #0e1621);
+    --link-color: #f2c25a;
+}
+
+html.dark-mode .band-soft {
+    --background-color: color-mix(in srgb, #8db4e0 6%, #0e1621);
+}
+
+html.high-contrast .band-blue,
+html.high-contrast .band-soft {
+    --background-color: #000000;
+    --white-color: #000000;
+    --text-color: #ffffff;
+    --muted-color: #ffffff;
+    --border-color: #ffffff;
+    --border-strong: #ffffff;
+    --link-color: #ffff00;
+    --fill-color: #ffff00;
+    --on-fill: #000000;
+    --accent-secondary: #ffffff;
+    --social-icon-color: #ffffff;
+}

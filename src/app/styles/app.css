@@ -100,6 +100,8 @@
 }
 
 html {
+  /* Horizontal overflow is clipped at the viewport, not the 1400px body, so full-bleed bands reach the edges. */
+  overflow-x: clip;
   line-height: normal;
   scroll-behavior: smooth;
   overflow-anchor: none;
@@ -117,7 +119,6 @@ body {
   color: var(--text-color);
   max-width: 1400px;
   margin: 0 auto;
-  overflow-x: hidden;
   position: relative;
 }
 
