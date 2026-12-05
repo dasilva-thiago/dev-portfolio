@@ -36,18 +36,26 @@ export function ProjectsShowcase() {
         {t("sections.projects.title")}
       </SectionHeading>
 
-      <div className="grid grid-cols-[1.4fr_1fr] gap-6 max-bp1024:grid-cols-1">
+      {/* Featured full width, then a wide secondary card beside the first compact one, then three compact cards. */}
+      <div className="grid grid-cols-12 gap-6 max-bp600:gap-5">
         {featured.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+          <div key={project.slug} className="col-span-12 flex">
+            <ProjectCard project={project} />
+          </div>
         ))}
         {secondary.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+          <div key={project.slug} className="col-span-7 flex max-bp1024:col-span-12">
+            <ProjectCard project={project} />
+          </div>
         ))}
-        <div className="col-span-full grid grid-cols-2 gap-6 max-bp740:grid-cols-1">
-          {compact.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
+        {compact.map((project, i) => (
+          <div
+            key={project.slug}
+            className={`flex max-bp740:col-span-12 ${i === 0 ? "col-span-5 max-bp1024:col-span-6" : "col-span-4 max-bp1024:col-span-6"}`}
+          >
+            <ProjectCard project={project} />
+          </div>
+        ))}
       </div>
     </section>
   );
