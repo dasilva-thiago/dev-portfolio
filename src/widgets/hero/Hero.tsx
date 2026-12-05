@@ -33,7 +33,7 @@ function withFigures(text: string) {
       <HeroFigure
         key={i}
         value={part}
-        className="hero-figure font-[family-name:var(--font-mono)] font-medium tabular-nums text-text bg-[linear-gradient(transparent_60%,color-mix(in_srgb,var(--fill-color)_42%,transparent)_60%)] px-px hc:bg-none hc:text-link"
+        className="hero-figure font-[family-name:var(--font-mono)] font-medium tabular-nums text-text bg-[linear-gradient(transparent_60%,color-mix(in_srgb,var(--fill-color)_42%,transparent)_60%)] px-px dark:bg-[linear-gradient(transparent_74%,color-mix(in_srgb,var(--fill-color)_60%,transparent)_74%)] hc:bg-none hc:text-link"
       />
     ) : (
       part
@@ -85,7 +85,7 @@ export function Hero() {
           <div className="hero-description animate-fade-up [animation-delay:420ms] motion-reduce:animate-none flex flex-col items-start border-l border-line pl-10 max-bp1024:border-l-0 max-bp1024:pl-0">
             {/* Availability as a highlighter stroke, the same marker the figures below use. */}
             <p className="hero-greeting text-[15.5px] font-semibold text-text">
-              <span className="bg-[linear-gradient(transparent_58%,color-mix(in_srgb,var(--fill-color)_50%,transparent)_58%)] px-0.5 hc:bg-none hc:underline hc:decoration-link hc:underline-offset-4">{t("hero.availability")}</span>
+              <span className="bg-[linear-gradient(transparent_58%,color-mix(in_srgb,var(--fill-color)_50%,transparent)_58%)] px-0.5 dark:bg-[linear-gradient(transparent_74%,color-mix(in_srgb,var(--fill-color)_60%,transparent)_74%)] hc:bg-none hc:underline hc:decoration-link hc:underline-offset-4">{t("hero.availability")}</span>
             </p>
             <p className="mt-4 max-w-[46ch] text-[1.075rem] leading-[1.75] text-muted max-bp600:text-[1rem] max-bp600:leading-[1.7]">
               {withFigures(t("hero.description"))}

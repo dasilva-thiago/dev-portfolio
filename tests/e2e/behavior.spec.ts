@@ -143,12 +143,12 @@ test.describe("appearance", () => {
     await expect(page.locator("html")).toHaveClass(/dark-mode/);
     await expect(page.locator("#dark-toggle")).toHaveAttribute("aria-pressed", "true");
     expect(await stored(page, "darkMode")).toBe("true");
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#16130d");
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#0e1621");
 
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.documentElement.classList.contains("dark-mode"));
     const early = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-    expect(early).toBe("rgb(22, 19, 13)");
+    expect(early).toBe("rgb(14, 22, 33)");
   });
 
   test("contrast is independent of dark mode and persists", async ({ page }) => {

@@ -54,24 +54,25 @@
     --shadow-dark-md: rgba(35, 31, 22, 0.08);
 }
 
+/* Dark "ink blue night": the light theme's ink blue becomes the ground; paper text and amber stay. */
 html.dark-mode,
 body.dark-mode {
     --text-color: #f3eedf;
-    --link-color: #e8b84a;
-    --background-color: #16130d;
-    --white-color: #1f1b13;
-    --border-color: #4a4230;
-    --border-strong: #7a6f55;
-    --muted-color: #b5ac95;
+    --link-color: #f2c25a;
+    --background-color: #0e1621;
+    --white-color: #152030;
+    --border-color: #2b3c52;
+    --border-strong: #4a6080;
+    --muted-color: #aab4c1;
     --muted-font-weight: 500;
 
-    --fill-color: #e8b84a;
-    --on-fill: #16130d;
+    --fill-color: #f2b01e;
+    --on-fill: #231f16;
     --accent-secondary: #8db4e0;
 
-    --social-icon-color: #b5ac95;
+    --social-icon-color: #aab4c1;
     --social-icon-border: var(--border-color);
-    --social-icon-bg: rgba(31, 27, 19, 0.4);
+    --social-icon-bg: rgba(21, 32, 48, 0.4);
 
     --feedback-success-text: #6fcf97;
     --feedback-success-bg: #0d2b1a;
@@ -85,8 +86,8 @@ body.dark-mode {
     --char-counter-1500: #ffb732;
     --char-counter-1800: #fa8c16;
 
-    --shadow-dark-sm: rgba(0, 0, 0, 0.15);
-    --shadow-dark-md: rgba(0, 0, 0, 0.20);
+    --shadow-dark-sm: rgba(0, 0, 0, 0.25);
+    --shadow-dark-md: rgba(0, 0, 0, 0.35);
 }
 
 /* High Contrast Mode overrides */

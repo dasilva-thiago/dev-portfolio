@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 
-const THEME_COLORS = { light: "#faf6ec", dark: "#16130d" } as const;
+const THEME_COLORS = { light: "#faf6ec", dark: "#0e1621" } as const;
 
 interface Appearance {
   dark: boolean;

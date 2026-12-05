@@ -12,13 +12,13 @@ colors:
   marker-amber: "#f2b01e"
   ink-blue: "#1e4a7a"
   dark-ink: "#f3eedf"
-  dark-amber-link: "#e8b84a"
-  dark-paper: "#16130d"
-  dark-card: "#1f1b13"
-  dark-line: "#4a4230"
-  dark-line-strong: "#7a6f55"
-  dark-muted: "#b5ac95"
-  dark-marker: "#e8b84a"
+  dark-amber-link: "#f2c25a"
+  dark-paper: "#0e1621"
+  dark-card: "#152030"
+  dark-line: "#2b3c52"
+  dark-line-strong: "#4a6080"
+  dark-muted: "#aab4c1"
+  dark-marker: "#f2b01e"
   dark-ink-blue: "#8db4e0"
   hc-black: "#000000"
   hc-white: "#ffffff"
@@ -118,24 +118,24 @@ The three themes (light, dark, high contrast) are part of the identity, not vari
 The palette is locked. It is the owner's identity and cannot change.
 
 ### Primary
-- **Marker Amber** (light `#f2b01e`, dark `#e8b84a`, HC `#ffff00`): fill for the primary button, category tags and the short bar under section titles. Text on it is always `--on-fill`.
-- **Amber Link** (light `#8a5a00`, dark `#e8b84a`, HC `#ffff00`): links, outline buttons, focus rings, stack line in the hero, numbers and small highlights.
+- **Marker Amber** (light and dark `#f2b01e`, HC `#ffff00`): fill for the primary button, category tags and the short bar under section titles. Text on it is always `--on-fill`.
+- **Amber Link** (light `#8a5a00`, dark `#f2c25a`, HC `#ffff00`): links, outline buttons, focus rings, stack line in the hero, numbers and small highlights.
 
 ### Secondary
 - **Ink Blue** (light `#1e4a7a`, dark `#8db4e0`, HC `#ffffff`): technical detail only. Skill glyphs, the left rule on tech chips, the icon wells on experience cards.
 
 ### Neutral
 - **Ink** (light `#231f16`, dark `#f3eedf`, HC `#ffffff`): headings and body text.
-- **Graphite Muted** (light `#5e5642`, dark `#b5ac95`, HC `#ffffff`): secondary text, descriptions, labels.
-- **Paper** (light `#faf6ec`, dark `#16130d`, HC `#000000`): page background.
-- **Card Paper** (light `#fffdf7`, dark `#1f1b13`, HC `#000000`): cards, inputs, tiles.
-- **Kraft Line** (light `#bfb18b`, dark `#4a4230`, HC `#ffffff`): default borders and section dividers.
-- **Kraft Line Strong** (light `#8f8365`, dark `#7a6f55`, HC `#ffffff`): input borders and stronger separators.
+- **Graphite Muted** (light `#5e5642`, dark `#aab4c1`, HC `#ffffff`): secondary text, descriptions, labels.
+- **Paper** (light `#faf6ec`, dark ink-blue night `#0e1621`, HC `#000000`): page background.
+- **Card Paper** (light `#fffdf7`, dark `#152030`, HC `#000000`): cards, inputs, tiles.
+- **Kraft Line** (light `#bfb18b`, dark `#2b3c52`, HC `#ffffff`): default borders and section dividers.
+- **Kraft Line Strong** (light `#8f8365`, dark `#4a6080`, HC `#ffffff`): input borders and stronger separators.
 
 Feedback colours (success, error, character counter) live in `src/shared/styles/tokens.css` and are functional, not decorative.
 
 ### Named Rules
-**The Locked Palette Rule.** The tokens in `src/shared/styles/tokens.css` are final in all three themes. No new hues. Variations are allowed only when derived from a token: alpha (`bg-link/8`), `color-mix()` with another token, or gradients between tokens.
+**The Locked Palette Rule.** The tokens in `src/shared/styles/tokens.css` are final in all three themes. The dark theme is "ink-blue night" (chosen 2026-12-05): the light theme's ink blue becomes the ground, while paper text and amber stay. No new hues. Variations are allowed only when derived from a token: alpha (`bg-link/8`), `color-mix()` with another token, or gradients between tokens.
 
 **The Marker Rule.** Marker Amber is a highlighter, not a paint bucket. One filled amber element per viewport region (a primary button, a tag, a title bar). Large amber areas are off-limits.
 
