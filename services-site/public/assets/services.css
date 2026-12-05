@@ -478,7 +478,25 @@ html.high-contrast .hero h1 em {
   border-color: color-mix(in srgb, var(--link-color) 45%, var(--border-color));
 }
 
+/* Entrance: headline block first, then the photo. Only on load, only transform and opacity. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.hero-text {
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-img {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-text,
+  .hero-img {
+    animation: none;
+  }
   .service,
   .projects a,
   .services .btn,
