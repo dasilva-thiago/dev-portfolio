@@ -5,7 +5,7 @@ import { Icon } from "./Icon";
 
 const BUTTON =
   "relative z-[2] inline-flex items-center gap-2 rounded-lg px-4 py-2 text-[0.875rem] no-underline " +
-  "hover:-translate-y-0.5 hover:shadow-[0_4px_12px_var(--shadow-link-sm)]";
+  "ease-out hover:-translate-y-0.5 hover:shadow-[0_4px_12px_var(--shadow-link-sm)] active:translate-y-0 active:scale-[0.98]";
 
 export function AccessButton({ href }: { href: string }) {
   const { t } = useT();
