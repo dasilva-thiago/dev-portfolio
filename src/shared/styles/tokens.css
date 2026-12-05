@@ -157,7 +157,7 @@ body.high-contrast {
 }
 
 .band-soft {
-    --background-color: color-mix(in srgb, #1e4a7a 8%, #faf6ec);
+    --background-color: color-mix(in srgb, #1e4a7a 10%, #faf6ec);
 }
 
 html.dark-mode .band-blue {

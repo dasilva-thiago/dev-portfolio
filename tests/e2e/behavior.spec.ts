@@ -475,11 +475,11 @@ test.describe("motion enabled", () => {
     await page.goto("/");
     const target = page.locator("#typewriter-target");
     await expect(target).toHaveText("Junior Full Stack Developer");
-    await expect(target).toHaveClass(/text-link/);
+    await expect(target).toHaveClass(/text-accent/);
     await page.waitForTimeout(3000);
     await expect(target).toHaveText("Junior Full Stack Developer");
     await expect(target).toHaveText("an IT support technician", { timeout: 15000 });
-    await expect(target).not.toHaveClass(/text-link/);
+    await expect(target).not.toHaveClass(/text-accent/);
   });
 
   test("below-the-fold sections reveal on scroll and end fully visible", async ({ page }) => {
