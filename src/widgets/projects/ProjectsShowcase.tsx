@@ -32,8 +32,9 @@ export function ProjectsShowcase() {
 
   return (
     <section id="projects" className={`${SECTION} ${SECTION_BLOCK} relative z-[1] cursor-default`} ref={section}>
-      <SectionHeading className="mb-5">{t("sections.projects.title")}</SectionHeading>
-      <p className="section-subtitle mb-10 text-center font-medium text-muted">{t("sections.projects.subtitle")}</p>
+      <SectionHeading subtitle={t("sections.projects.subtitle")} subtitleClassName="section-subtitle">
+        {t("sections.projects.title")}
+      </SectionHeading>
 
       <div className="grid grid-cols-[1.4fr_1fr] gap-6 max-bp1024:grid-cols-1">
         {featured.map((project) => (

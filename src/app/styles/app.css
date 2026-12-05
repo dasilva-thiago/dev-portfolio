@@ -127,4 +127,21 @@ html[data-redirecting] body {
   :focus:not(:focus-visible) {
     outline: none;
   }
+
+  /* Body copy avoids a single word on its last line. */
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--fill-color) 45%, transparent);
+    color: var(--text-color);
+  }
+
+  ::placeholder {
+    color: var(--muted-color);
+    opacity: 0.85;
+  }
 }

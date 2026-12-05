@@ -27,7 +27,7 @@ export function AboutSection() {
 
   return (
     <section id="about" className={`${SECTION} ${SECTION_BLOCK} cursor-default`} ref={section}>
-      <SectionHeading className="mb-[76px]">{t("sections.about.title")}</SectionHeading>
+      <SectionHeading>{t("sections.about.title")}</SectionHeading>
 
       <div className="grid grid-cols-2 items-start gap-12 max-bp850:gap-8 max-bp740:grid-cols-1">
         <div className="flex flex-col gap-5 max-bp740:items-center max-bp740:text-center">

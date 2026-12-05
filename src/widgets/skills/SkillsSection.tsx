@@ -48,10 +48,9 @@ export function SkillsSection() {
 
   return (
     <section id="skills" className={`${SECTION} ${SECTION_BLOCK} cursor-default`} ref={section}>
-      <SectionHeading>{t("sections.skills.title")}</SectionHeading>
-      <div className="skills-description mx-auto mb-10 max-w-[600px] text-center font-medium leading-[1.65] text-muted">
-        {t("sections.skills.description")}
-      </div>
+      <SectionHeading subtitle={t("sections.skills.description")} subtitleClassName="skills-description">
+        {t("sections.skills.title")}
+      </SectionHeading>
 
       <p className={`${GROUP_LABEL} mb-4 text-muted`}>{t("sections.skills.consolidated")}</p>
       <div className="skills-icon-grid mb-9 grid grid-cols-4 gap-2.5 max-bp600:gap-2">
