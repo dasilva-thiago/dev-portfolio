@@ -7,8 +7,8 @@ import { ProjectTag } from "~/shared/ui/ProjectTag";
 import { SkipLink } from "~/shared/ui/SkipLink";
 import { SiteNav } from "~/widgets/site-nav/SiteNav";
 
-const INTRO_P = "mb-5 text-[1.125rem] font-medium leading-[1.75] text-muted last:mb-0";
-const SECTION_P = "mb-4 text-[1rem] font-medium leading-[1.75] text-muted last:mb-0";
+const INTRO_P = "mb-5 max-w-[38rem] text-[1.125rem] font-medium leading-[1.75] text-muted last:mb-0";
+const SECTION_P = "mb-4 max-w-[35rem] text-[1rem] font-medium leading-[1.75] text-muted last:mb-0";
 const SECTION_H2 =
   "mb-3.5 font-[family-name:var(--font-hero)] text-[1.5rem] font-bold leading-[1.15] tracking-[-0.02em] text-text max-bp480:text-[1.3rem]";
 
@@ -51,7 +51,7 @@ export function ProjectPage({ slug }: { slug: ProjectSlug }) {
             </div>
 
             <div className="mx-auto max-w-[1120px] px-[clamp(1.25rem,5vw,2.5rem)] pb-24 text-text max-bp640:pb-16">
-              <header className="relative z-[1] -mt-20 mb-10 max-bp640:-mt-10 hc:mt-6">
+              <header className="relative z-[1] -mt-10 mb-10 max-bp640:-mt-6 hc:mt-6">
                 <ProjectTag className="mb-3">{t(`${key}.tag`)}</ProjectTag>
                 <h1 className="block font-[family-name:var(--font-hero)] text-[clamp(2.4rem,6vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-text">
                   {t(`${key}.title`)}

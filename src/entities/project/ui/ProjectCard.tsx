@@ -98,7 +98,7 @@ export function ProjectCard({ project }: { project: Project }) {
             {t(`${key}.title`)}
           </Link>
         </h3>
-        <p className={`mb-4 font-medium leading-[1.6] text-muted ${TEXT[variant]}`}>{t(`${key}.description`)}</p>
+        <p className={`mb-4 max-w-[34rem] font-medium leading-[1.6] text-muted ${TEXT[variant]}`}>{t(`${key}.description`)}</p>
         {/* The stack reads as one mono line here; the project page lists every technology. */}
         <p className="mt-auto line-clamp-2 font-[family-name:var(--font-mono)] text-[12.5px] leading-[1.7] tracking-[0.03em] text-accent">
           {project.tech.map((name, i) => (
