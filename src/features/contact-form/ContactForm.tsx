@@ -12,7 +12,7 @@ type Status = "idle" | "submitting";
 const LABEL = "mb-0.5 text-[12px] font-semibold uppercase tracking-[0.5px] text-muted";
 
 const FIELD =
-  "mb-[18px] w-full rounded-xl border-[1.5px] border-line-strong bg-surface px-[18px] py-3.5 font-[family-name:var(--font-body)] text-[15px] text-text outline-none " +
+  "mb-[18px] w-full rounded-xl border-[1.5px] border-line-strong bg-page px-[18px] py-3.5 font-[family-name:var(--font-body)] text-[15px] text-text outline-none " +
   "transition-[border-color,box-shadow] duration-200 focus:border-link focus:shadow-[0_0_0_3px_var(--shadow-link-focus)]";
 
 const COUNTER: Record<ReturnType<typeof counterTier>, string> = {
