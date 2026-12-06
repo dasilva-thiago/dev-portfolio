@@ -107,6 +107,37 @@ html.high-contrast {
   font-weight: 600;
   letter-spacing: 0;
 }
+/* Byline in the proof panel: a small portrait ringed in ink blue, the name in the display face. */
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--white-color), 0 0 0 3.5px color-mix(in srgb, var(--accent-secondary) 55%, transparent);
+}
+html.high-contrast .avatar {
+  box-shadow: 0 0 0 2px #000000, 0 0 0 3.5px #ffffff;
+}
+.byline .name {
+  margin: 0 0 2px;
+  color: var(--text-color);
+  font-family: var(--font-hero);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.byline .chip {
+  margin: 0;
+  font-size: 14px;
+}
 .mark {
   padding: 0 2px;
   background: linear-gradient(transparent 58%, color-mix(in srgb, var(--fill-color) 50%, transparent) 58%);
