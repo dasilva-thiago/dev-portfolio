@@ -77,7 +77,7 @@ On the project and experience pages the pill navbar behaves as on the home page:
 
 | Project | Type | Main stack | Links |
 |---|---|---|---|
-| eduAssets | Full stack, in real use at a public school | TypeScript, Node.js, Express 5, Prisma, PostgreSQL | [Demo](https://app.eduassets.tech) · [Code](https://github.com/dasilva-thiago/edu-assets) |
+| eduAssets | Full stack, in real use at a public school | TypeScript, Node.js, Express 5, Prisma, PostgreSQL | [Demo](https://eduassets.tech) · [Code](https://github.com/dasilva-thiago/edu-assets) |
 | Buenos Aires Explorer | Desktop application | C#, .NET 10, Windows Forms, Entity Framework Core, SQLite | [Code](https://github.com/dasilva-thiago/BuenosAiresExp) |
 | Developer Portfolio | Frontend | React, TypeScript, Tailwind CSS, React Router | This repository |
 | Aviation Safety Project | Data pipeline | Python, Pandas, Power BI | [Code](https://github.com/dasilva-thiago/aviation_safety_project) |

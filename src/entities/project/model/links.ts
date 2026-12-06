@@ -11,7 +11,7 @@ interface ProjectLinks {
 const LINKS: Record<ProjectSlug, ProjectLinks> = {
   eduassets: {
     github: "https://github.com/dasilva-thiago/edu-assets",
-    live: "https://app.eduassets.tech",
+    live: "https://eduassets.tech",
     languages: ["TypeScript", "JavaScript", "Python"],
   },
   "buenos-aires-explorer": {
