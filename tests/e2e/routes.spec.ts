@@ -118,7 +118,7 @@ test.describe("typography", () => {
     const info = await page.evaluate(() => ({
       body: getComputedStyle(document.body).fontFamily,
       hero: getComputedStyle(document.querySelector("h1") as Element).fontFamily,
-      mono: getComputedStyle(document.querySelector("#skills p") as Element).fontFamily,
+      mono: getComputedStyle(document.querySelector("#skills header ~ p") as Element).fontFamily,
       sans: document.fonts.check('16px "DM Sans Variable"'),
       syne: document.fonts.check('16px "Syne Variable"'),
       dmMono: document.fonts.check('16px "DM Mono"'),

@@ -10,7 +10,7 @@ import { Icon } from "~/shared/ui/Icon";
 
 const BUTTON =
   "inline-flex items-center gap-2 rounded-lg border-2 px-3.5 py-[7px] text-[0.95rem] font-semibold no-underline " +
-  "transition-[transform,box-shadow,filter] duration-150 hover:-translate-y-0.5";
+  "transition-[transform,box-shadow,filter] duration-[350ms] ease-soft hover:-translate-y-0.5";
 
 // The current role, shown in full in the About section: what the job is, the eduAssets photos and the links to
 // the project and to the rest of the career.
@@ -25,7 +25,7 @@ export function FeaturedExperience() {
     <article
       id="current-experience"
       aria-labelledby="current-experience-title"
-      className="mt-16 grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] items-start gap-10 rounded-2xl border border-line bg-surface p-8 shadow-[0_8px_32px_var(--shadow-dark-sm)] max-bp1024:gap-8 max-bp850:grid-cols-1 max-bp480:p-5"
+      className="mt-16 grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] items-start gap-10 rounded-2xl border border-line bg-[color-mix(in_srgb,var(--accent-secondary)_14%,var(--white-color))] p-8 shadow-[0_8px_32px_var(--shadow-dark-sm)] max-bp1024:gap-8 max-bp850:grid-cols-1 max-bp480:p-5"
     >
       <div className="min-w-0">
         <div className="flex items-start gap-3">

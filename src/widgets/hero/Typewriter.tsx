@@ -61,11 +61,11 @@ export function Typewriter() {
 
   return (
     <>
-      <span id="typewriter-target" className={isPrimary ? "font-bold text-link" : undefined}>
+      <span id="typewriter-target" className={isPrimary ? "font-bold text-accent" : undefined}>
         {text}
       </span>
       <span
-        className="typewriter-cursor ml-px inline-block animate-cursor-blink font-light text-link motion-reduce:animate-none"
+        className="typewriter-cursor ml-px inline-block animate-cursor-blink font-light text-accent motion-reduce:animate-none"
         aria-hidden="true"
       >
         |

@@ -1,14 +1,14 @@
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { useRef } from "react";
 import { Link } from "react-router";
-import { EXPERIENCE } from "~/entities/experience/model/experience";
+import { EXPERIENCE, FEATURED_EXPERIENCE, type ExperienceEntry } from "~/entities/experience/model/experience";
 import { EXPERIENCE_PATH } from "~/entities/experience/model/paths";
 import { ExperienceCard } from "~/entities/experience/ui/ExperienceCard";
 import profile from "~/shared/assets/img/profile-about.webp";
 import { SITE } from "~/shared/config/site";
 import { useLocalizedPath, useT } from "~/shared/i18n/useT";
 import { Rich } from "~/shared/lib/Rich";
-import { useSectionFade } from "~/shared/lib/useSectionFade";
+import { useMotion } from "~/shared/lib/motion";
 import { Icon } from "~/shared/ui/Icon";
 import { SectionHeading } from "~/shared/ui/SectionHeading";
 import { SECTION, SECTION_BLOCK } from "~/shared/ui/section";
@@ -19,17 +19,69 @@ const COPY =
 
 const GROUP_LABEL = "text-[12px] font-semibold uppercase tracking-[0.07em] text-muted";
 
+// Each entry hangs from the rail by a small ring; the current role's ring is filled.
+const RAIL = "relative ml-[5px]";
+const STOP =
+  "relative pl-5 before:absolute before:-left-[6px] before:top-[17px] before:size-[11px] before:rounded-full before:border-2 before:border-link before:content-['']";
+
+function Timeline({ entries, linkTo }: { entries: ExperienceEntry[]; linkTo?: (id: string) => string }) {
+  return (
+    <div className={`timeline ${RAIL}`}>
+      <span aria-hidden="true" className="timeline-rail absolute inset-y-0 left-0 w-px origin-top bg-line" />
+      <ol className="m-0 list-none p-0">
+      {entries.map((entry) => (
+        <li key={entry.id} className={`timeline-stop ${STOP} ${entry.id === FEATURED_EXPERIENCE ? "before:bg-fill" : "before:bg-page"}`}>
+          <ExperienceCard entry={entry} variant="row" to={linkTo?.(entry.id)} />
+        </li>
+      ))}
+      </ol>
+    </div>
+  );
+}
+
 export function AboutSection() {
   const { t } = useT();
   const localize = useLocalizedPath();
   const section = useRef<HTMLElement>(null);
-  useSectionFade(section);
+  // The rails draw downward and each entry slides in after them; the featured role rises on its own.
+  useMotion(section, ({ gsap }) => {
+    const root = section.current;
+    if (!root) return;
+    root.querySelectorAll(".timeline").forEach((list) => {
+      const trigger = { trigger: list, start: "top 85%", once: true };
+      gsap.from(list.querySelector(".timeline-rail"), {
+        scrollTrigger: trigger,
+        scaleY: 0,
+        duration: 1.1,
+        ease: "expo.out",
+        clearProps: "all",
+      });
+      gsap.from(list.querySelectorAll(".timeline-stop"), {
+        scrollTrigger: trigger,
+        opacity: 0,
+        x: -16,
+        duration: 0.7,
+        stagger: 0.09,
+        delay: 0.15,
+        ease: "expo.out",
+        clearProps: "all",
+      });
+    });
+    gsap.from("#current-experience", {
+      scrollTrigger: { trigger: "#current-experience", start: "top 88%", once: true },
+      opacity: 0,
+      y: 40,
+      duration: 0.9,
+      ease: "expo.out",
+      clearProps: "all",
+    });
+  });
 
   return (
     <section id="about" className={`${SECTION} ${SECTION_BLOCK} cursor-default`} ref={section}>
-      <SectionHeading className="mb-[76px]">{t("sections.about.title")}</SectionHeading>
+      <SectionHeading>{t("sections.about.title")}</SectionHeading>
 
-      <div className="grid grid-cols-2 items-start gap-12 max-bp850:gap-8 max-bp740:grid-cols-1">
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] items-start gap-16 max-bp1024:gap-10 max-bp740:grid-cols-1">
         <div className="flex flex-col gap-5 max-bp740:items-center max-bp740:text-center">
           <div className="flex items-center gap-4 max-bp740:flex-col max-bp740:text-center">
             <img
@@ -41,7 +93,7 @@ export function AboutSection() {
               className={
                 "mt-[15px] size-[175px] shrink-0 rounded-full border-2 border-link/50 object-cover " +
                 "shadow-[0_0_0_3px_var(--background-color),0_0_0_5px_color-mix(in_srgb,var(--link-color)_40%,transparent),0_20px_60px_var(--shadow-link-md)] " +
-                "transition-[transform,box-shadow] duration-[400ms] hover:-translate-y-1 " +
+                "transition-[transform,box-shadow] duration-[400ms] ease-soft hover:-translate-y-1 " +
                 "hover:shadow-[0_0_0_3px_var(--background-color),0_0_0_5px_color-mix(in_srgb,var(--link-color)_40%,transparent),0_20px_60px_var(--shadow-link-lg)]"
               }
             />
@@ -57,20 +109,19 @@ export function AboutSection() {
           <p className={COPY}>{t("about.bio")}</p>
         </div>
 
-        <div className="mx-auto flex w-full max-w-[75%] flex-col gap-2 max-bp1024:max-w-full">
-          <p className={`${GROUP_LABEL} pb-0.5 pt-0`}>{t("sections.about.education")}</p>
-          {EXPERIENCE.filter((entry) => entry.group === "education").map((entry) => (
-            <ExperienceCard key={entry.id} entry={entry} />
-          ))}
+        <div className="flex w-full flex-col gap-3">
+          <p className={GROUP_LABEL}>{t("sections.about.education")}</p>
+          <Timeline entries={EXPERIENCE.filter((entry) => entry.group === "education")} />
 
-          <p className={`${GROUP_LABEL} pb-0.5 pt-2`}>{t("sections.about.experience")}</p>
-          {EXPERIENCE.filter((entry) => entry.group === "experience").map((entry) => (
-            <ExperienceCard key={entry.id} entry={entry} to={localize(`${EXPERIENCE_PATH}#${entry.id}`)} />
-          ))}
+          <p className={`${GROUP_LABEL} pt-4`}>{t("sections.about.experience")}</p>
+          <Timeline
+            entries={EXPERIENCE.filter((entry) => entry.group === "experience")}
+            linkTo={(id) => localize(`${EXPERIENCE_PATH}#${id}`)}
+          />
 
           <Link
             to={localize(EXPERIENCE_PATH)}
-            className="mt-2 inline-flex items-center gap-2 self-start text-[14px] font-semibold text-link no-underline transition-[gap] duration-150 hover:gap-3 max-bp740:self-center"
+            className="mt-2 inline-flex items-center gap-2 self-start text-[14px] font-semibold text-link no-underline transition-[gap] duration-[350ms] ease-soft hover:gap-3 max-bp740:self-center"
           >
             <span>{t("about.featured.all")}</span>
             <Icon icon={faArrowRight} />

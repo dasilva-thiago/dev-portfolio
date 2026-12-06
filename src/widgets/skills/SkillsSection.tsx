@@ -47,14 +47,13 @@ export function SkillsSection() {
   });
 
   return (
-    <section id="skills" className={`${SECTION} ${SECTION_BLOCK} cursor-default`} ref={section}>
-      <SectionHeading>{t("sections.skills.title")}</SectionHeading>
-      <div className="skills-description mx-auto mb-10 max-w-[600px] text-center font-medium leading-[1.65] text-muted">
-        {t("sections.skills.description")}
-      </div>
+    <section id="skills" className={`${SECTION} ${SECTION_BLOCK} band-soft border-t-0 cursor-default`} ref={section}>
+      <SectionHeading subtitle={t("sections.skills.description")} subtitleClassName="skills-description">
+        {t("sections.skills.title")}
+      </SectionHeading>
 
       <p className={`${GROUP_LABEL} mb-4 text-muted`}>{t("sections.skills.consolidated")}</p>
-      <div className="skills-icon-grid mb-9 grid grid-cols-4 gap-2.5 max-bp600:gap-2">
+      <div className="skills-icon-grid mb-10 grid grid-cols-4 gap-2.5 max-bp1024:grid-cols-3 max-bp600:grid-cols-2 max-bp600:gap-2">
         {CONSOLIDATED_SKILLS.map((skill) => (
           <SkillIconCard key={skill.id} skill={skill} />
         ))}
@@ -72,7 +71,7 @@ export function SkillsSection() {
           </p>
           <p className="text-[14px] font-medium text-muted">{t("sections.skills.evolvingDescription")}</p>
         </div>
-        <div className="grid grid-cols-4 gap-2.5 max-bp600:gap-2">
+        <div className="grid grid-cols-4 gap-2.5 max-bp1024:grid-cols-3 max-bp600:grid-cols-2 max-bp600:gap-2">
           {EVOLVING_SKILLS.map((skill) => (
             <SkillIconCard key={skill.id} skill={skill} learning />
           ))}

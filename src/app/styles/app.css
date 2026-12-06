@@ -42,19 +42,43 @@
   --color-social-border: var(--social-icon-border);
   --color-social-bg: var(--social-icon-bg);
 
+  /* Hover and state transitions: slow out, no snap. */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
   --animate-cursor-blink: cursor-blink 0.75s step-end infinite;
   --animate-spin-fast: spin-fast 0.7s linear infinite;
 
-  --animate-fade-up: fade-up 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-draw: draw 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-scroll-cue: scroll-cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 
   @keyframes fade-up {
     from {
       opacity: 0;
-      transform: translateY(32px);
+      transform: translateY(24px);
     }
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+
+  @keyframes draw {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes scroll-cue {
+    from {
+      transform: translateY(-100%);
+    }
+    70%,
+    to {
+      transform: translateY(400%);
     }
   }
 
@@ -76,6 +100,8 @@
 }
 
 html {
+  /* Horizontal overflow is clipped at the viewport, not the 1400px body, so full-bleed bands reach the edges. */
+  overflow-x: clip;
   line-height: normal;
   scroll-behavior: smooth;
   overflow-anchor: none;
@@ -93,8 +119,26 @@ body {
   color: var(--text-color);
   max-width: 1400px;
   margin: 0 auto;
-  overflow-x: hidden;
   position: relative;
+}
+
+/* Home -> project page: the clicked card image grows into the cover; everything else cross-fades quickly. */
+::view-transition-group(project-cover) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 /* Set by the pre-paint script while it replaces this document with the localized one. */
@@ -126,5 +170,22 @@ html[data-redirecting] body {
 
   :focus:not(:focus-visible) {
     outline: none;
+  }
+
+  /* Body copy avoids a single word on its last line. */
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--fill-color) 45%, transparent);
+    color: var(--text-color);
+  }
+
+  ::placeholder {
+    color: var(--muted-color);
+    opacity: 0.85;
   }
 }

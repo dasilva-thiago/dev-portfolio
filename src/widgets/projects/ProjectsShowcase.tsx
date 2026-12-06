@@ -3,16 +3,14 @@ import { PROJECTS } from "~/entities/project/model/projects";
 import { ProjectCard } from "~/entities/project/ui/ProjectCard";
 import { useT } from "~/shared/i18n/useT";
 import { useMotion } from "~/shared/lib/motion";
-import { useSectionFade } from "~/shared/lib/useSectionFade";
 import { SectionHeading } from "~/shared/ui/SectionHeading";
 import { SECTION, SECTION_BLOCK } from "~/shared/ui/section";
 
 export function ProjectsShowcase() {
   const { t } = useT();
   const section = useRef<HTMLElement>(null);
-  useSectionFade(section);
 
-  useMotion(section, ({ gsap }) => {
+  useMotion(section, ({ gsap, ScrollTrigger }) => {
     const root = section.current;
     if (!root) return;
     gsap.from(["h2", ".section-subtitle"], {
@@ -24,6 +22,13 @@ export function ProjectsShowcase() {
       ease: "power2.out",
       clearProps: "all",
     });
+    // Cards rise in reading order, row by row, as each row enters the viewport.
+    ScrollTrigger.batch(root.querySelectorAll(".project-cell"), {
+      start: "top 88%",
+      once: true,
+      onEnter: (cells) =>
+        gsap.from(cells, { opacity: 0, y: 40, duration: 0.8, stagger: 0.1, ease: "expo.out", clearProps: "all" }),
+    });
   });
 
   const featured = PROJECTS.filter((p) => p.variant === "featured");
@@ -32,21 +37,30 @@ export function ProjectsShowcase() {
 
   return (
     <section id="projects" className={`${SECTION} ${SECTION_BLOCK} relative z-[1] cursor-default`} ref={section}>
-      <SectionHeading className="mb-5">{t("sections.projects.title")}</SectionHeading>
-      <p className="section-subtitle mb-10 text-center font-medium text-muted">{t("sections.projects.subtitle")}</p>
+      <SectionHeading subtitle={t("sections.projects.subtitle")} subtitleClassName="section-subtitle">
+        {t("sections.projects.title")}
+      </SectionHeading>
 
-      <div className="grid grid-cols-[1.4fr_1fr] gap-6 max-bp1024:grid-cols-1">
+      {/* Featured full width, then a wide secondary card beside the first compact one, then three compact cards. */}
+      <div className="grid grid-cols-12 gap-6 max-bp600:gap-5">
         {featured.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+          <div key={project.slug} className="project-cell col-span-12 flex">
+            <ProjectCard project={project} />
+          </div>
         ))}
         {secondary.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+          <div key={project.slug} className="project-cell col-span-7 flex max-bp1024:col-span-12">
+            <ProjectCard project={project} />
+          </div>
         ))}
-        <div className="col-span-full grid grid-cols-2 gap-6 max-bp740:grid-cols-1">
-          {compact.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
+        {compact.map((project, i) => (
+          <div
+            key={project.slug}
+            className={`project-cell flex max-bp740:col-span-12 ${i === 0 ? "col-span-5 max-bp1024:col-span-6" : "col-span-4 max-bp1024:col-span-6"}`}
+          >
+            <ProjectCard project={project} />
+          </div>
+        ))}
       </div>
     </section>
   );

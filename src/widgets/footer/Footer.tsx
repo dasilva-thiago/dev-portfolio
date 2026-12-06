@@ -5,14 +5,14 @@ import { Icon } from "~/shared/ui/Icon";
 import { SECTION } from "~/shared/ui/section";
 
 const LINK =
-  "text-muted transition-colors duration-200 hover:text-link";
+  "text-muted transition-colors duration-[350ms] ease-soft hover:text-link";
 
 export function Footer() {
   return (
     <footer
-      className={`${SECTION} cursor-default border-t-[1.5px] border-line py-10 text-center text-[14px] font-medium text-muted max-bp850:py-[30px]`}
+      className={`${SECTION} band-blue !mb-0 flex cursor-default flex-row-reverse items-center justify-between gap-4 border-t border-line py-8 text-[14px] font-medium text-muted max-bp740:flex-col max-bp740:text-center`}
     >
-      <div className="mb-3 flex justify-center gap-5 text-[22px]">
+      <div className="flex justify-center gap-5 text-[20px]">
         <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={LINK}>
           <Icon icon={faGithub} />
         </a>
