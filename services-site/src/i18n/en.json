@@ -51,39 +51,40 @@
   },
   "services": {
     "title": "Services",
-    "note": "Reference prices. The final price is fixed in the proposal, before work starts.",
+    "note": "Reference prices in US dollars. The final price is fixed in the proposal, before work starts.",
     "priceFrom": "starting at",
+    "currency": "US$",
     "want": "I want this",
     "items": {
       "sistemas": {
         "title": "Custom system",
         "text": "Inventory, bookings, records and reports in one place.",
-        "price": "900"
+        "price": "170"
       },
       "planilhas": {
         "title": "Spreadsheet automation",
         "text": "Excel and CSV merged, cleaned and with a ready report.",
-        "price": "150"
+        "price": "30"
       },
       "sites": {
         "title": "Website or landing page",
         "text": "Looks great on phones, with a button straight to your WhatsApp.",
-        "price": "400"
+        "price": "75"
       },
       "comercio-local": {
         "title": "Local business",
         "text": "Digital menu with a QR code and a Google profile.",
-        "price": "150"
+        "price": "30"
       },
       "apps-script": {
         "title": "Google Sheets",
         "text": "Scripts, emails and PDFs generated from your sheet.",
-        "price": "120"
+        "price": "25"
       },
       "bugs": {
         "title": "Bug fixing",
         "text": "System or site broken? I find the cause and fix it.",
-        "price": "80"
+        "price": "15"
       }
     }
   },
@@ -139,7 +140,7 @@
       ],
       [
         "How do I pay?",
-        "Half at the start and half on delivery, by Pix."
+        "Half at the start and half on delivery, in US dollars. The payment method is agreed in the proposal."
       ],
       [
         "Will I depend on you?",

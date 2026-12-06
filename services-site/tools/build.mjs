@@ -98,7 +98,7 @@ function build(locale) {
               <h3>${escape(item.title)}</h3>
               <p>${escape(item.text)}</p>
               <div class="service-foot">
-                <span class="price">${t("services.priceFrom")} <strong>R$ ${escape(item.price)}</strong></span>
+                <span class="price">${t("services.priceFrom")} <strong>${escape(t("services.currency"))} ${escape(item.price)}</strong></span>
                 ${cta("card", dict.services.want, dict.contact.topicService.replace("{title}", item.title))}
               </div>
             </div>

@@ -53,6 +53,7 @@
     "title": "Serviços",
     "note": "Valores de referência. O preço final vem fechado na proposta, antes de começar.",
     "priceFrom": "a partir de",
+    "currency": "R$",
     "want": "Quero",
     "items": {
       "sistemas": {

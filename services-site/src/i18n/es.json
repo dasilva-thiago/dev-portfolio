@@ -51,39 +51,40 @@
   },
   "services": {
     "title": "Servicios",
-    "note": "Valores de referencia. El precio final queda cerrado en la propuesta, antes de empezar.",
+    "note": "Valores de referencia en dólares estadounidenses. El precio final queda cerrado en la propuesta, antes de empezar.",
     "priceFrom": "desde",
+    "currency": "US$",
     "want": "Lo quiero",
     "items": {
       "sistemas": {
         "title": "Sistema a medida",
         "text": "Inventario, citas, registros e informes en un solo lugar.",
-        "price": "900"
+        "price": "170"
       },
       "planilhas": {
         "title": "Automatización de planillas",
         "text": "Excel y CSV unidos, limpios y con el informe listo.",
-        "price": "150"
+        "price": "30"
       },
       "sites": {
         "title": "Sitio web o landing page",
         "text": "Se ve bien en el celular y con botón directo a tu WhatsApp.",
-        "price": "400"
+        "price": "75"
       },
       "comercio-local": {
         "title": "Comercio local",
         "text": "Menú digital con código QR y perfil en Google.",
-        "price": "150"
+        "price": "30"
       },
       "apps-script": {
         "title": "Hojas de cálculo de Google",
         "text": "Scripts, correos y PDF automáticos en tu hoja.",
-        "price": "120"
+        "price": "25"
       },
       "bugs": {
         "title": "Corrección de errores",
         "text": "¿Tu sistema o sitio falló? Encuentro la causa y lo corrijo.",
-        "price": "80"
+        "price": "15"
       }
     }
   },
@@ -139,7 +140,7 @@
       ],
       [
         "¿Cómo pago?",
-        "La mitad al inicio y la mitad en la entrega, por Pix."
+        "La mitad al inicio y la mitad en la entrega, en dólares. El medio de pago se acuerda en la propuesta."
       ],
       [
         "¿Voy a depender de ti?",
