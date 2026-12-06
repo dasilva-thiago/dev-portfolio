@@ -7,7 +7,20 @@
     "ogDescription": "Menos trabalho manual, mais tempo para o seu negócio. Preço fechado antes de começar."
   },
   "skip": "Pular para o conteúdo principal",
-  "nav": { "label": "Preferências", "language": "Idioma" },
+  "nav": {
+    "label": "Navegação",
+    "language": "Idioma",
+    "theme": "Tema",
+    "menu": "Menu",
+    "top": "Início",
+    "services": "Serviços",
+    "projects": "Projetos",
+    "steps": "Como funciona",
+    "faq": "Dúvidas",
+    "contact": "Contato",
+    "portfolio": "Portfólio",
+    "cv": "Currículo"
+  },
   "hero": {
     "chip": "desenvolvedor freelancer · atendo todo o Brasil",
     "h1Before": "Menos trabalho manual. ",
@@ -22,9 +35,18 @@
   "swap": {
     "title": "O que muda no seu dia a dia",
     "items": [
-      ["Controle no papel", "Sistema online"],
-      ["Planilha feita à mão", "Relatório automático"],
-      ["Sem presença online", "Clientes no WhatsApp"]
+      [
+        "Controle no papel",
+        "Sistema online"
+      ],
+      [
+        "Planilha feita à mão",
+        "Relatório automático"
+      ],
+      [
+        "Sem presença online",
+        "Clientes no WhatsApp"
+      ]
     ]
   },
   "services": {
@@ -33,43 +55,108 @@
     "priceFrom": "a partir de",
     "want": "Quero",
     "items": {
-      "sistemas": { "title": "Sistema sob medida", "text": "Estoque, agendamentos, cadastros e relatórios em um só lugar.", "price": "900" },
-      "planilhas": { "title": "Automação de planilhas", "text": "Excel e CSV juntos, limpos e com relatório pronto.", "price": "150" },
-      "sites": { "title": "Site ou landing page", "text": "Bonito no celular e com botão direto para o seu WhatsApp.", "price": "400" },
-      "comercio-local": { "title": "Comércio local", "text": "Cardápio digital com QR code e perfil no Google.", "price": "150" },
-      "apps-script": { "title": "Google Planilhas", "text": "Scripts, e-mails e PDFs automáticos na sua planilha.", "price": "120" },
-      "bugs": { "title": "Correção de erros", "text": "Seu sistema ou site travou? Encontro a causa e corrijo.", "price": "80" }
+      "sistemas": {
+        "title": "Sistema sob medida",
+        "text": "Estoque, agendamentos, cadastros e relatórios em um só lugar.",
+        "price": "900"
+      },
+      "planilhas": {
+        "title": "Automação de planilhas",
+        "text": "Excel e CSV juntos, limpos e com relatório pronto.",
+        "price": "150"
+      },
+      "sites": {
+        "title": "Site ou landing page",
+        "text": "Bonito no celular e com botão direto para o seu WhatsApp.",
+        "price": "400"
+      },
+      "comercio-local": {
+        "title": "Comércio local",
+        "text": "Cardápio digital com QR code e perfil no Google.",
+        "price": "150"
+      },
+      "apps-script": {
+        "title": "Google Planilhas",
+        "text": "Scripts, e-mails e PDFs automáticos na sua planilha.",
+        "price": "120"
+      },
+      "bugs": {
+        "title": "Correção de erros",
+        "text": "Seu sistema ou site travou? Encontro a causa e corrijo.",
+        "price": "80"
+      }
     }
   },
   "projects": {
     "title": "Projetos reais",
     "aria": "Projetos, deslize para ver mais",
     "items": [
-      { "badge": "1.971+ empréstimos", "title": "Sistema de patrimônio escolar", "text": "Em uso todos os dias numa escola estadual" },
-      { "badge": "Python + Power BI", "title": "Planilhas viram dashboard", "text": "Dados limpos automaticamente e em gráficos" },
-      { "badge": "App para Windows", "title": "Roteiros em mapa", "text": "Mapa interativo, distâncias e PDF" },
-      { "badge": "Visão computacional", "title": "Leitura de placas", "text": "Placas lidas a partir de imagens" }
+      {
+        "badge": "1.971+ empréstimos",
+        "title": "Sistema de patrimônio escolar",
+        "text": "Em uso todos os dias numa escola estadual"
+      },
+      {
+        "badge": "Python + Power BI",
+        "title": "Planilhas viram dashboard",
+        "text": "Dados limpos automaticamente e em gráficos"
+      },
+      {
+        "badge": "App para Windows",
+        "title": "Roteiros em mapa",
+        "text": "Mapa interativo, distâncias e PDF"
+      },
+      {
+        "badge": "Visão computacional",
+        "title": "Leitura de placas",
+        "text": "Placas lidas a partir de imagens"
+      }
     ]
   },
   "steps": {
     "title": "Como funciona",
     "items": [
-      ["Você conta o problema", "Por WhatsApp ou e-mail"],
-      ["Recebe a proposta", "Prazo e preço fechados"],
-      ["Recebe funcionando", "Com suporte depois da entrega"]
+      [
+        "Você conta o problema",
+        "Por WhatsApp ou e-mail"
+      ],
+      [
+        "Recebe a proposta",
+        "Prazo e preço fechados"
+      ],
+      [
+        "Recebe funcionando",
+        "Com suporte depois da entrega"
+      ]
     ]
   },
   "faq": {
     "title": "Dúvidas comuns",
     "items": [
-      ["Quanto tempo leva?", "Ajustes: poucos dias. Sites: 1 a 2 semanas. O prazo vem escrito na proposta."],
-      ["Como pago?", "Metade no início e metade na entrega, por Pix."],
-      ["Vou ficar dependente de você?", "Não. Você recebe tudo, inclusive o código, organizado e documentado."]
+      [
+        "Quanto tempo leva?",
+        "Ajustes: poucos dias. Sites: 1 a 2 semanas. O prazo vem escrito na proposta."
+      ],
+      [
+        "Como pago?",
+        "Metade no início e metade na entrega, por Pix."
+      ],
+      [
+        "Vou ficar dependente de você?",
+        "Não. Você recebe tudo, inclusive o código, organizado e documentado."
+      ]
     ]
   },
-  "final": { "title": "Vamos conversar?", "text": "Resposta rápida e orçamento sem compromisso.", "cta": "Chamar agora" },
+  "final": {
+    "title": "Vamos conversar?",
+    "text": "Resposta rápida e orçamento sem compromisso.",
+    "cta": "Chamar agora"
+  },
   "sticky": "Orçamento grátis",
-  "foot": { "portfolio": "Portfólio", "cv": "Currículo" },
+  "foot": {
+    "portfolio": "Portfólio",
+    "cv": "Currículo"
+  },
   "contact": {
     "greeting": "Olá, Thiago! Vim pelo seu site e quero {topic}.",
     "subject": "Pedido de orçamento",
@@ -77,12 +164,32 @@
     "topicService": "um orçamento de: {title}"
   },
   "art": {
-    "inventory": "Estoque", "item": "ITEM", "qty": "QTD", "status": "STATUS", "addItem": "+ Item",
-    "laptop": "Notebook", "projector": "Projetor", "tablet": "Tablet", "ok": "ok", "low": "baixo",
-    "csv": "VENDAS.CSV", "report": "Relatório", "monthTotal": "TOTAL DO MÊS",
-    "menu": "Cardápio", "food1": "Pastel", "food2": "Coxinha", "food3": "Caldo de cana",
-    "price1": "8,00", "price2": "7,00", "price3": "6,00", "order": "Pedir agora",
-    "customer": "CLIENTE", "due": "VENCE", "sent": "ENVIADO", "scheduled": "agendado",
-    "commit": "fix: calcula total", "serverUp": "servidor no ar · 200 OK"
+    "inventory": "Estoque",
+    "item": "ITEM",
+    "qty": "QTD",
+    "status": "STATUS",
+    "addItem": "+ Item",
+    "laptop": "Notebook",
+    "projector": "Projetor",
+    "tablet": "Tablet",
+    "ok": "ok",
+    "low": "baixo",
+    "csv": "VENDAS.CSV",
+    "report": "Relatório",
+    "monthTotal": "TOTAL DO MÊS",
+    "menu": "Cardápio",
+    "food1": "Pastel",
+    "food2": "Coxinha",
+    "food3": "Caldo de cana",
+    "price1": "8,00",
+    "price2": "7,00",
+    "price3": "6,00",
+    "order": "Pedir agora",
+    "customer": "CLIENTE",
+    "due": "VENCE",
+    "sent": "ENVIADO",
+    "scheduled": "agendado",
+    "commit": "fix: calcula total",
+    "serverUp": "servidor no ar · 200 OK"
   }
 }

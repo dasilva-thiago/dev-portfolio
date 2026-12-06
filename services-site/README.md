@@ -15,7 +15,8 @@ Unlike `cv-site`, this page **is indexed** (no `noindex`), because it should be 
 the same strict Content-Security-Policy: every script, style, font and image is served from the site itself.
 
 It follows the portfolio's design: the same light, dark ("ink-blue night") and high-contrast themes, the 60-30-10
-split (paper, ink blue, amber; the WhatsApp green on the contact buttons is the one page-only exception), a language
+split (paper, ink blue, amber; the WhatsApp green on the contact buttons is the one page-only exception), the same
+navigation (an icon pill on wide screens that hides past the hero, a hamburger with an ink-blue panel on phones), a language
 menu in the nav, a first-visit redirect from `/` to `/en` or `/es` for English or Spanish browsers (a choice made in
 the menu is remembered), the same hover rhythm and scroll reveals that never hide content when JavaScript is off or
 motion is reduced. `public/assets/services.js` holds the page behaviour; `theme.js` holds the redirect.

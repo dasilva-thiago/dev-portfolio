@@ -7,7 +7,20 @@
     "ogDescription": "Less manual work, more time for your business. Fixed price before work starts."
   },
   "skip": "Skip to main content",
-  "nav": { "label": "Preferences", "language": "Language" },
+  "nav": {
+    "label": "Navigation",
+    "language": "Language",
+    "theme": "Theme",
+    "menu": "Menu",
+    "top": "Home",
+    "services": "Services",
+    "projects": "Projects",
+    "steps": "How it works",
+    "faq": "Questions",
+    "contact": "Contact",
+    "portfolio": "Portfolio",
+    "cv": "Resume"
+  },
   "hero": {
     "chip": "freelance developer · serving all of Brazil",
     "h1Before": "Less manual work. ",
@@ -22,9 +35,18 @@
   "swap": {
     "title": "What changes in your day-to-day",
     "items": [
-      ["Tracking on paper", "Online system"],
-      ["Spreadsheets by hand", "Automatic reports"],
-      ["No online presence", "Customers on WhatsApp"]
+      [
+        "Tracking on paper",
+        "Online system"
+      ],
+      [
+        "Spreadsheets by hand",
+        "Automatic reports"
+      ],
+      [
+        "No online presence",
+        "Customers on WhatsApp"
+      ]
     ]
   },
   "services": {
@@ -33,43 +55,108 @@
     "priceFrom": "starting at",
     "want": "I want this",
     "items": {
-      "sistemas": { "title": "Custom system", "text": "Inventory, bookings, records and reports in one place.", "price": "900" },
-      "planilhas": { "title": "Spreadsheet automation", "text": "Excel and CSV merged, cleaned and with a ready report.", "price": "150" },
-      "sites": { "title": "Website or landing page", "text": "Looks great on phones, with a button straight to your WhatsApp.", "price": "400" },
-      "comercio-local": { "title": "Local business", "text": "Digital menu with a QR code and a Google profile.", "price": "150" },
-      "apps-script": { "title": "Google Sheets", "text": "Scripts, emails and PDFs generated from your sheet.", "price": "120" },
-      "bugs": { "title": "Bug fixing", "text": "System or site broken? I find the cause and fix it.", "price": "80" }
+      "sistemas": {
+        "title": "Custom system",
+        "text": "Inventory, bookings, records and reports in one place.",
+        "price": "900"
+      },
+      "planilhas": {
+        "title": "Spreadsheet automation",
+        "text": "Excel and CSV merged, cleaned and with a ready report.",
+        "price": "150"
+      },
+      "sites": {
+        "title": "Website or landing page",
+        "text": "Looks great on phones, with a button straight to your WhatsApp.",
+        "price": "400"
+      },
+      "comercio-local": {
+        "title": "Local business",
+        "text": "Digital menu with a QR code and a Google profile.",
+        "price": "150"
+      },
+      "apps-script": {
+        "title": "Google Sheets",
+        "text": "Scripts, emails and PDFs generated from your sheet.",
+        "price": "120"
+      },
+      "bugs": {
+        "title": "Bug fixing",
+        "text": "System or site broken? I find the cause and fix it.",
+        "price": "80"
+      }
     }
   },
   "projects": {
     "title": "Real projects",
     "aria": "Projects, swipe to see more",
     "items": [
-      { "badge": "1,971+ loans", "title": "School asset system", "text": "In daily use at a state school" },
-      { "badge": "Python + Power BI", "title": "Spreadsheets become a dashboard", "text": "Data cleaned automatically and charted" },
-      { "badge": "Windows app", "title": "Itineraries on a map", "text": "Interactive map, distances and PDF" },
-      { "badge": "Computer vision", "title": "License plate reading", "text": "Plates read from images" }
+      {
+        "badge": "1,971+ loans",
+        "title": "School asset system",
+        "text": "In daily use at a state school"
+      },
+      {
+        "badge": "Python + Power BI",
+        "title": "Spreadsheets become a dashboard",
+        "text": "Data cleaned automatically and charted"
+      },
+      {
+        "badge": "Windows app",
+        "title": "Itineraries on a map",
+        "text": "Interactive map, distances and PDF"
+      },
+      {
+        "badge": "Computer vision",
+        "title": "License plate reading",
+        "text": "Plates read from images"
+      }
     ]
   },
   "steps": {
     "title": "How it works",
     "items": [
-      ["You tell me the problem", "On WhatsApp or by email"],
-      ["You get a proposal", "Fixed deadline and price"],
-      ["You get it working", "With support after delivery"]
+      [
+        "You tell me the problem",
+        "On WhatsApp or by email"
+      ],
+      [
+        "You get a proposal",
+        "Fixed deadline and price"
+      ],
+      [
+        "You get it working",
+        "With support after delivery"
+      ]
     ]
   },
   "faq": {
     "title": "Common questions",
     "items": [
-      ["How long does it take?", "Small changes: a few days. Websites: 1 to 2 weeks. The deadline is written in the proposal."],
-      ["How do I pay?", "Half at the start and half on delivery, by Pix."],
-      ["Will I depend on you?", "No. You get everything, including the code, organized and documented."]
+      [
+        "How long does it take?",
+        "Small changes: a few days. Websites: 1 to 2 weeks. The deadline is written in the proposal."
+      ],
+      [
+        "How do I pay?",
+        "Half at the start and half on delivery, by Pix."
+      ],
+      [
+        "Will I depend on you?",
+        "No. You get everything, including the code, organized and documented."
+      ]
     ]
   },
-  "final": { "title": "Shall we talk?", "text": "Quick reply and a no-obligation quote.", "cta": "Message me now" },
+  "final": {
+    "title": "Shall we talk?",
+    "text": "Quick reply and a no-obligation quote.",
+    "cta": "Message me now"
+  },
   "sticky": "Free quote",
-  "foot": { "portfolio": "Portfolio", "cv": "Resume" },
+  "foot": {
+    "portfolio": "Portfolio",
+    "cv": "Resume"
+  },
   "contact": {
     "greeting": "Hi Thiago! I found your site and I'd like {topic}.",
     "subject": "Quote request",
@@ -77,12 +164,32 @@
     "topicService": "a quote for: {title}"
   },
   "art": {
-    "inventory": "Inventory", "item": "ITEM", "qty": "QTY", "status": "STATUS", "addItem": "+ Item",
-    "laptop": "Laptop", "projector": "Projector", "tablet": "Tablet", "ok": "ok", "low": "low",
-    "csv": "SALES.CSV", "report": "Report", "monthTotal": "MONTHLY TOTAL",
-    "menu": "Menu", "food1": "Pastel", "food2": "Coxinha", "food3": "Sugarcane juice",
-    "price1": "8.00", "price2": "7.00", "price3": "6.00", "order": "Order now",
-    "customer": "CUSTOMER", "due": "DUE", "sent": "SENT", "scheduled": "scheduled",
-    "commit": "fix: compute total", "serverUp": "server up · 200 OK"
+    "inventory": "Inventory",
+    "item": "ITEM",
+    "qty": "QTY",
+    "status": "STATUS",
+    "addItem": "+ Item",
+    "laptop": "Laptop",
+    "projector": "Projector",
+    "tablet": "Tablet",
+    "ok": "ok",
+    "low": "low",
+    "csv": "SALES.CSV",
+    "report": "Report",
+    "monthTotal": "MONTHLY TOTAL",
+    "menu": "Menu",
+    "food1": "Pastel",
+    "food2": "Coxinha",
+    "food3": "Sugarcane juice",
+    "price1": "8.00",
+    "price2": "7.00",
+    "price3": "6.00",
+    "order": "Order now",
+    "customer": "CUSTOMER",
+    "due": "DUE",
+    "sent": "SENT",
+    "scheduled": "scheduled",
+    "commit": "fix: compute total",
+    "serverUp": "server up · 200 OK"
   }
 }

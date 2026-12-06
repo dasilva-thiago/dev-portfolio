@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import {
   faArrowRight, faChartColumn, faComments, faEnvelope, faFileLines, faFileSignature,
-  faRocket, faSchool, faServer, faStore, faTable,
+  faRocket, faSchool, faServer, faStore, faTable, faHouse, faBriefcase, faCode, faRoute, faCircleQuestion, faUser,
 } from "@fortawesome/free-solid-svg-icons";
 
 
@@ -36,8 +36,19 @@ const LOCALES = {
 const ICONS = {
   whatsapp: faWhatsapp, arrow: faArrowRight, chart: faChartColumn, comments: faComments, email: faEnvelope,
   paper: faFileLines, fileSignature: faFileSignature, rocket: faRocket, school: faSchool, server: faServer,
-  store: faStore, table: faTable,
+  store: faStore, table: faTable, house: faHouse, briefcase: faBriefcase, code: faCode, route: faRoute,
+  question: faCircleQuestion, user: faUser,
 };
+
+// Page sections in the nav, in reading order: [anchor, locale key under `nav`, icon].
+const SECTIONS = [
+  ["#inicio", "top", "house"],
+  ["#servicos", "services", "briefcase"],
+  ["#projetos", "projects", "code"],
+  ["#como-funciona", "steps", "route"],
+  ["#duvidas", "faq", "question"],
+  ["#contato", "contact", "email"],
+];
 
 function icon(name) {
   const def = ICONS[name];
@@ -94,11 +105,8 @@ function build(locale) {
           </li>`;
   };
 
-  // cv-site's nav, with its aria labels in this locale and its in-place language buttons turned into links.
-  const languageMenu = Object.entries(LOCALES)
-    .map(([code, l]) =>
-      `<a class="nav-icon" href="${l.path}" hreflang="${l.hreflang}" lang="${l.hreflang}" data-lang-link="${code}" aria-label="${l.name}"${code === locale ? ' aria-current="page"' : ""}><img class="flag" src="/assets/flags/${l.flag}.svg" alt="" width="20" height="15"></a>`)
-    .join("\n          ");
+  // Same navigation as the portfolio: a pill of section icons, theme toggles, portfolio/resume and languages on wide
+  // screens; a hamburger that opens an ink-blue panel on phones. The theme buttons (sun/moon) come from cv-site.
   const localize = (markup) =>
     markup
       .replace(/aria-label="[^"]*"((?:\s+data-aria-(?:pt|en|es)="[^"]*")+)/g, (_, attrs) => {
@@ -107,9 +115,44 @@ function build(locale) {
       })
       .replace(/ data-aria-(pt|en|es)="[^"]*"/g, "")
       .replace("https://www.dasilva-thiago.dev/pt", meta.portfolio);
-  const nav = localize(cv.match(/<header class="nav">[\s\S]*?<\/header>/)[0])
-    .replace(/(<span class="nav-divider" aria-hidden="true"><\/span>\s*)<button type="button" class="nav-icon" data-set-lang[\s\S]*?(?=\s*<\/nav>)/, `$1${languageMenu}`)
-    .replace(/<nav class="nav-pill" aria-label="[^"]*"/, `<nav class="nav-pill" aria-label="${t("nav.label")}"`);
+  const cvNav = localize(cv.match(/<header class="nav">[\s\S]*?<\/header>/)[0]);
+  const darkToggle = cvNav.match(/<button type="button" class="nav-icon theme-toggle" data-toggle="dark"[\s\S]*?<\/button>/)[0];
+  const contrastToggle = cvNav.match(/<button type="button" class="nav-icon" data-toggle="contrast"[\s\S]*?<\/button>/)[0];
+  const cvUrl = `https://cv.dasilva-thiago.dev/${locale}`;
+  const flags = (cls) =>
+    Object.entries(LOCALES)
+      .map(([code, l]) =>
+        `<a class="${cls}" href="${l.path}" hreflang="${l.hreflang}" lang="${l.hreflang}" data-lang-link="${code}" aria-label="${l.name}"${code === locale ? ' aria-current="page"' : ""}><img class="flag" src="/assets/flags/${l.flag}.svg" alt="" width="20" height="15"></a>`)
+      .join(" ");
+  const divider = '<span class="nav-divider" aria-hidden="true"></span>';
+  const nav = `<div class="nav-zone" aria-hidden="true"></div>
+    <header class="nav">
+      <nav class="nav-pill" aria-label="${t("nav.label")}">
+          ${SECTIONS.map(([href, key, name]) => `<a class="nav-icon" href="${href}" aria-label="${t(`nav.${key}`)}">${icon(name)}</a>`).join(" ")}
+          ${divider}
+          ${darkToggle}
+          ${contrastToggle}
+          ${divider}
+          <a class="nav-icon" href="${meta.portfolio}" aria-label="${t("nav.portfolio")}">${icon("user")}</a>
+          <a class="nav-icon" href="${cvUrl}" aria-label="${t("nav.cv")}">${icon("paper")}</a>
+          ${divider}
+          ${flags("nav-icon")}
+      </nav>
+    </header>`;
+  const menu = `<button type="button" class="menu-btn" id="menu-btn" aria-label="${t("nav.menu")}" aria-controls="menu" aria-expanded="false"><span class="menu-bars"><span class="hamburger-inner"></span></span></button>
+    <div class="menu" id="menu" inert>
+      <div class="menu-panel tone-blue" data-drawer>
+        <div class="menu-links">
+          ${SECTIONS.map(([href, key]) => `<a class="menu-link" href="${href}"><span>${t(`nav.${key}`)}</span>${icon("arrow")}</a>`).join(" ")}
+        </div>
+        <div class="menu-foot">
+          ${cta("sticky", dict.hero.cta, dict.contact.topic)}
+          <div class="menu-row"><span class="menu-label">${t("nav.theme")}</span><div class="menu-group">${darkToggle.replace('class="nav-icon theme-toggle"', 'class="menu-icon theme-toggle"')}${contrastToggle.replace('class="nav-icon"', 'class="menu-icon"')}</div></div>
+          <div class="menu-row"><span class="menu-label">${t("nav.language")}</span><div class="menu-group">${flags("menu-icon")}</div></div>
+          <p class="menu-more"><a href="${meta.portfolio}">${t("nav.portfolio")}</a> · <a href="${cvUrl}">${t("nav.cv")}</a></p>
+        </div>
+      </div>
+    </div>`;
   const social = localize(cv.match(/<ul class="social">[\s\S]*?<\/ul>/)[0]);
 
   const alternates = [
@@ -119,6 +162,7 @@ function build(locale) {
 
   const html = readFileSync(join(root, "src", "index.template.html"), "utf8")
     .replace("{{NAV}}", nav)
+    .replace("{{MENU}}", menu)
     .replace("{{SOCIAL}}", social)
     .replace("{{ALTERNATES}}", alternates)
     .replace(/\{\{SERVICE:([^}]+)\}\}/g, (_, name) => service(name))
