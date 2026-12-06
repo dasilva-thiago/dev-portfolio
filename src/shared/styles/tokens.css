@@ -131,7 +131,8 @@ body.high-contrast {
 
 /* 60-30-10: paper is the 60, ink blue the 30, amber the 10.
    .band-blue is a solid ink-blue block (contact + footer); .band-soft a faint blue wash (skills).
-   Both redefine the tokens for their subtree and bleed to the viewport edges. */
+   Both redefine the tokens for their subtree and bleed to the viewport edges.
+   .tone-blue carries the same ink-blue tokens without the bleed, for contained panels (mobile menu). */
 .band-blue,
 .band-soft {
     background-color: var(--background-color);
@@ -139,7 +140,8 @@ body.high-contrast {
     clip-path: inset(0 -100vmax);
 }
 
-.band-blue {
+.band-blue,
+.tone-blue {
     --background-color: #1e4a7a;
     --white-color: color-mix(in srgb, #1e4a7a 70%, #231f16);
     --text-color: #faf6ec;
@@ -160,7 +162,8 @@ body.high-contrast {
     --background-color: color-mix(in srgb, #1e4a7a 10%, #faf6ec);
 }
 
-html.dark-mode .band-blue {
+html.dark-mode .band-blue,
+html.dark-mode .tone-blue {
     --background-color: color-mix(in srgb, #8db4e0 13%, #0e1621);
     --white-color: color-mix(in srgb, #8db4e0 20%, #0e1621);
     --text-color: #f3eedf;
@@ -175,7 +178,8 @@ html.dark-mode .band-soft {
 }
 
 html.high-contrast .band-blue,
-html.high-contrast .band-soft {
+html.high-contrast .band-soft,
+html.high-contrast .tone-blue {
     --background-color: #000000;
     --white-color: #000000;
     --text-color: #ffffff;

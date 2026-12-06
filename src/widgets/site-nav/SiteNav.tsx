@@ -1,4 +1,5 @@
 import {
+  faArrowRight,
   faBriefcase,
   faCode,
   faEnvelope,
@@ -38,14 +39,18 @@ const DESKTOP_CONTRAST_ACTIVE =
 const SEPARATOR = "mx-1 h-[22px] w-px shrink-0 bg-line";
 
 const MOBILE_ICON =
-  "flex size-[38px] cursor-pointer items-center justify-center rounded-full border border-line bg-transparent text-[15px] text-text " +
-  "transition-[background-color,color] duration-[350ms] ease-soft hover:bg-text/10 hover:text-link";
+  "flex size-[40px] cursor-pointer items-center justify-center rounded-full border border-line bg-transparent text-[15px] text-text " +
+  "transition-[background-color,color,border-color] duration-[350ms] ease-soft hover:bg-text/10";
 
-const MOBILE_ROW =
-  "flex w-full items-center gap-3.5 rounded-[10px] px-4 py-3 text-[16px] text-text transition-[background-color,color] duration-[350ms] ease-soft " +
-  "hover:bg-link/8 hover:text-link";
+// Menu links: large display type on the ink-blue panel, sliding in one after another when the menu opens.
+const MOBILE_LINK =
+  "group flex items-center justify-between border-b border-line py-3.5 font-[family-name:var(--font-hero)] text-[27px] font-bold leading-[1.1] tracking-[-0.02em] text-text no-underline " +
+  "transition-[color,opacity,transform] duration-[500ms] ease-soft hover:text-link focus-visible:text-link motion-reduce:transition-none";
 
-const DIVIDER = "my-2 h-px bg-line";
+// Stagger for the links (Tailwind needs the classes written out).
+const LINK_DELAY = ["delay-[80ms]", "delay-[120ms]", "delay-[160ms]", "delay-[200ms]", "delay-[240ms]"];
+
+const PREF_LABEL = "font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.08em] text-muted";
 
 export function SiteNav({ floating = false }: { floating?: boolean }) {
   const { t } = useT();
@@ -135,9 +140,11 @@ export function SiteNav({ floating = false }: { floating?: boolean }) {
         ref={menuButton}
         type="button"
         className={
-          "hamburger-wrapper hamburger hover:opacity-70 fixed right-5 top-5 z-[200] hidden cursor-pointer items-center justify-center rounded-xl border border-line " +
-          "bg-[color-mix(in_srgb,var(--white-color)_85%,transparent)] px-4 py-3.5 backdrop-blur-[8px] shadow-[0_4px_12px_var(--shadow-dark-sm)] max-bp1024:flex " +
-          (open ? "is-active" : "")
+          "hamburger-wrapper hamburger fixed right-5 top-5 z-[200] hidden cursor-pointer items-center justify-center rounded-xl border px-4 py-3.5 max-bp1024:flex " +
+          "transition-[background-color,border-color,box-shadow] duration-[350ms] ease-soft " +
+          (open
+            ? "is-active tone-blue border-line bg-transparent shadow-none"
+            : "border-line bg-surface shadow-[0_4px_12px_var(--shadow-dark-sm)] hover:border-line-strong")
         }
         id="mobile-menu-btn"
         aria-label={t("a11y.menu")}
@@ -154,7 +161,7 @@ export function SiteNav({ floating = false }: { floating?: boolean }) {
         ref={drawer}
         id="mobile-nav"
         className={
-          "fixed inset-0 z-[150] overflow-hidden bg-black/40 backdrop-blur-[2px] transition-opacity duration-300 " +
+          "fixed inset-0 z-[150] overflow-hidden bg-[color-mix(in_srgb,#0e1621_45%,transparent)] transition-opacity duration-[400ms] ease-soft " +
           (open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0")
         }
         inert={!open}
@@ -162,68 +169,63 @@ export function SiteNav({ floating = false }: { floating?: boolean }) {
           if (!(event.target as HTMLElement).closest("[data-drawer]")) close();
         }}
       >
+        {/* Ink-blue panel (the 30 of the palette): big links up top, the resume as the single amber action, preferences below. */}
         <div
           data-drawer
           className={
-            "absolute right-0 top-0 flex h-full w-[min(300px,85vw)] flex-col gap-2 overflow-y-auto overflow-x-hidden border border-line " +
-            "bg-[color-mix(in_srgb,var(--white-color)_75%,transparent)] px-6 pb-10 pt-20 backdrop-blur-[20px] shadow-[-8px_0_32px_var(--shadow-dark-md)] " +
-            "transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] " +
+            "tone-blue absolute right-0 top-0 flex h-full w-[min(340px,88vw)] flex-col overflow-y-auto overflow-x-hidden bg-page px-7 pb-8 pt-24 " +
+            "shadow-[-12px_0_40px_rgba(0,0,0,0.25)] transition-transform duration-[500ms] ease-soft motion-reduce:transition-none hc:border-l hc:border-line " +
             (open ? "translate-x-0" : "translate-x-full")
           }
         >
-          <div className="flex flex-col gap-1">
-            {SECTION_LINKS.map(({ hash, icon, labelKey }, index) => (
+          <div className="flex flex-col">
+            {SECTION_LINKS.map(({ hash, labelKey }, index) => (
               <Link
                 key={labelKey}
                 ref={index === 0 ? firstLink : undefined}
                 to={localize(`/${hash}`)}
-                className={`${MOBILE_ROW} font-medium [&_svg]:text-muted [&_svg]:transition-colors [&_svg]:duration-[350ms] ease-soft hover:[&_svg]:text-link`}
+                className={`${MOBILE_LINK} ${open ? `translate-x-0 opacity-100 ${LINK_DELAY[index]}` : "translate-x-6 opacity-0"}`}
                 onClick={close}
               >
-                <Icon icon={icon} />
                 <span>{t(labelKey)}</span>
+                <Icon
+                  icon={faArrowRight}
+                  className="text-[16px] text-muted opacity-0 transition-[opacity,transform,color] duration-[350ms] ease-soft group-hover:translate-x-1 group-hover:text-link group-hover:opacity-100"
+                />
               </Link>
             ))}
           </div>
 
-          <div className={DIVIDER} />
+          <div className="mt-auto flex flex-col gap-6 pt-10">
+            <CvButton
+              id="mobile-cv-btn"
+              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border-0 bg-fill py-3.5 font-[family-name:var(--font-body)] text-[16px] font-semibold text-on-fill transition-[filter,transform] duration-[350ms] ease-soft hover:brightness-95 active:scale-[0.98]"
+              onOpen={close}
+            >
+              <Icon icon={faFileLines} />
+              <span>{t("nav.cv")}</span>
+            </CvButton>
 
-          <CvButton
-            id="mobile-cv-btn"
-            className={`${MOBILE_ROW} cursor-pointer border-[1.5px] border-line-strong bg-transparent font-[family-name:var(--font-body)] font-semibold hover:border-link/50 hover:bg-link/6`}
-            onOpen={close}
-          >
-            <Icon icon={faFileLines} />
-            <span>{t("nav.cv")}</span>
-          </CvButton>
-
-          <div className={DIVIDER} />
-
-          <div className="flex items-center justify-between p-1">
-            <span className="text-[13px] font-semibold uppercase tracking-[0.5px] text-muted">
-              {t("nav.mobile.theme")}
-            </span>
-            <div className="flex gap-1.5">
-              <DarkModeToggle
-                id="mobile-dark-toggle"
-                className={`${MOBILE_ICON} !border-link !text-link hover:!bg-link/8`}
-                ariaLabel={t("a11y.toggleDark")}
-              />
-              <ContrastToggle
-                id="mobile-contrast-toggle"
-                className={`${MOBILE_ICON} hc:!border-link hc:!text-link hc:shadow-[0_0_0_1.5px_var(--link-color)] hc:hover:!bg-link/8`}
-                ariaLabel={t("a11y.toggleContrast")}
-              />
+            <div className="flex items-center justify-between border-t border-line pt-5">
+              <span className={PREF_LABEL}>{t("nav.mobile.theme")}</span>
+              <div className="flex gap-2">
+                <DarkModeToggle
+                  id="mobile-dark-toggle"
+                  className={`${MOBILE_ICON} !border-link !text-link hover:!bg-link/10`}
+                  ariaLabel={t("a11y.toggleDark")}
+                />
+                <ContrastToggle
+                  id="mobile-contrast-toggle"
+                  className={`${MOBILE_ICON} hc:!border-link hc:!text-link hc:shadow-[0_0_0_1.5px_var(--link-color)] hc:hover:!bg-link/8`}
+                  ariaLabel={t("a11y.toggleContrast")}
+                />
+              </div>
             </div>
-          </div>
 
-          <div className={DIVIDER} />
-
-          <div className="flex items-center justify-between p-1">
-            <span className="text-[13px] font-semibold uppercase tracking-[0.5px] text-muted">
-              {t("nav.aria.language")}
-            </span>
-            <MobileLanguageOptions onSelect={close} revealed={open} />
+            <div className="flex items-center justify-between">
+              <span className={PREF_LABEL}>{t("nav.aria.language")}</span>
+              <MobileLanguageOptions onSelect={close} revealed={open} />
+            </div>
           </div>
         </div>
       </div>
