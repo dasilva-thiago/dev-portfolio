@@ -4,8 +4,13 @@ Static site served at <https://cv.dasilva-thiago.dev>, deployed as its own Verce
 (Root Directory: `cv-site`, Output Directory: `public`, no build step on deploy). It is separate from the
 portfolio build on purpose: updating a resume never rebuilds the portfolio.
 
-It uses the portfolio's visual identity: the same color tokens (light, dark and high contrast), fonts
-(DM Sans, Syne, DM Mono), Font Awesome icons and flags. The theme is stored per browser, like on the portfolio.
+It uses the portfolio's visual identity: the same fonts (DM Sans, Syne, DM Mono), Font Awesome icons and flags,
+the same hero (display name, drawn rule, role and stack, ink-blue proof panel holding the three resumes) and the
+same 60-30-10 (paper, ink blue, amber). The theme is stored per browser, like on the portfolio.
+
+Colors have one source: `tools/build.mjs` copies the portfolio's `src/shared/styles/tokens.css` to
+`public/assets/tokens.css` (light, ink-blue night dark and high contrast), and fails if `public/assets/site.css`
+contains a raw color. Change a color in the portfolio, then rebuild this site.
 
 | URL | File |
 |-----|------|
