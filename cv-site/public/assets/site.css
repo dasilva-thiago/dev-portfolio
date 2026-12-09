@@ -1,4 +1,6 @@
-/* Design tokens copied from the portfolio (src/shared/styles/tokens.css) so both sites read as one. */
+/* Layout and components of cv.dasilva-thiago.dev. Colors come only from tokens.css, which tools/build.mjs copies
+   from the portfolio (src/shared/styles/tokens.css); the build fails on a raw color in this file.
+   60-30-10 as on the portfolio: paper 60, ink blue 30 (--accent-secondary), amber 10 (--fill-color). */
 @font-face {
   font-family: "DM Sans Variable";
   font-style: normal;
@@ -45,63 +47,22 @@
 }
 
 :root {
-  --text-color: #231f16;
-  --link-color: #8a5a00;
-  --background-color: #faf6ec;
-  --white-color: #fffdf7;
-  --border-color: #bfb18b;
-  --border-strong: #8f8365;
-  --muted-color: #5e5642;
-  --fill-color: #f2b01e;
-  --on-fill: #231f16;
-  --social-icon-color: #5e5642;
-  --social-icon-border: var(--border-color);
-  --social-icon-bg: rgba(255, 253, 247, 0.6);
-  --shadow-link-sm: rgba(138, 90, 0, 0.12);
-  --shadow-link-md: rgba(138, 90, 0, 0.2);
-  --shadow-dark-sm: rgba(35, 31, 22, 0.06);
-  --shadow-dark-md: rgba(35, 31, 22, 0.08);
-
-  --font-body: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
-  --font-mono: "DM Mono", "Courier New", monospace;
-  --font-hero: "Syne Variable", "DM Sans Variable", system-ui, sans-serif;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --page-pad: clamp(20px, 5vw, 50px);
+  --panel: color-mix(in srgb, var(--accent-secondary) 14%, var(--white-color));
+  --marker: linear-gradient(transparent 58%, color-mix(in srgb, var(--fill-color) 50%, transparent) 58%);
   color-scheme: light;
 }
 
 html.dark-mode {
-  --text-color: #f3eedf;
-  --link-color: #e8b84a;
-  --background-color: #16130d;
-  --white-color: #1f1b13;
-  --border-color: #4a4230;
-  --border-strong: #7a6f55;
-  --muted-color: #b5ac95;
-  --fill-color: #e8b84a;
-  --on-fill: #16130d;
-  --social-icon-color: #b5ac95;
-  --social-icon-bg: rgba(31, 27, 19, 0.4);
-  --shadow-dark-sm: rgba(0, 0, 0, 0.15);
-  --shadow-dark-md: rgba(0, 0, 0, 0.2);
+  --marker: linear-gradient(transparent 74%, color-mix(in srgb, var(--fill-color) 60%, transparent) 74%);
   color-scheme: dark;
 }
 
 html.high-contrast {
-  --text-color: #ffffff;
-  --link-color: #ffff00;
-  --background-color: #000000;
-  --white-color: #000000;
-  --border-color: #ffffff;
-  --border-strong: #ffffff;
-  --muted-color: #ffffff;
-  --fill-color: #ffff00;
-  --on-fill: #000000;
-  --social-icon-color: #ffffff;
-  --social-icon-border: #ffffff;
-  --social-icon-bg: transparent;
-  --shadow-link-sm: transparent;
-  --shadow-link-md: transparent;
-  --shadow-dark-sm: transparent;
-  --shadow-dark-md: transparent;
+  --panel: var(--white-color);
+  --marker: none;
   color-scheme: dark;
 }
 
@@ -121,6 +82,7 @@ body {
   min-height: 100vh;
   font-family: var(--font-body);
   font-size: 16px;
+  font-weight: 500;
   line-height: 1.5;
   color: var(--text-color);
   background-color: var(--background-color);
@@ -144,7 +106,7 @@ ul {
 }
 
 a {
-  color: var(--link-color);
+  color: var(--accent-secondary);
   text-decoration: none;
 }
 
@@ -167,18 +129,6 @@ a {
   vertical-align: -0.125em;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .skip-link {
   position: absolute;
   left: 16px;
@@ -195,7 +145,24 @@ a {
   top: 12px;
 }
 
-/* ===== Pill navbar (same look as the portfolio's) ===== */
+/* Highlighter stroke, the portfolio's marker: availability and the figures of the eduAssets sentence. */
+.marker {
+  padding: 0 2px;
+  background-image: var(--marker);
+  color: var(--text-color);
+}
+
+html.high-contrast .marker {
+  color: var(--link-color);
+}
+
+.figure {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Pill navbar (same as the portfolio's) ===== */
 .nav {
   position: sticky;
   top: 12px;
@@ -242,7 +209,7 @@ a {
   font-size: 18px;
   cursor: pointer;
   opacity: 0.45;
-  transition: transform 0.5s, background-color 0.15s, opacity 0.15s;
+  transition: transform 0.5s var(--ease-soft), background-color 0.15s, opacity 0.15s;
 }
 
 .nav-icon:hover {
@@ -276,7 +243,7 @@ a {
   color: var(--text-color);
   font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -307,30 +274,34 @@ html.dark-mode .theme-toggle .icon-moon {
   display: inline-block;
 }
 
-/* ===== Buttons ===== */
+/* ===== Buttons: amber fill is the one primary action; secondary actions carry the ink blue ===== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 6px 14px;
-  border: 2px solid var(--link-color);
+  padding: 8px 14px;
+  border: 2px solid var(--accent-secondary);
   border-radius: 8px;
   background: transparent;
-  color: var(--link-color);
+  color: var(--accent-secondary);
   font: inherit;
-  font-size: 1rem;
-  line-height: 1.4;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.15;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.1s, filter 0.1s, box-shadow 0.1s;
+  transition: transform 0.35s var(--ease-soft), box-shadow 0.35s var(--ease-soft), background-color 0.35s var(--ease-soft);
 }
 
 .btn:hover {
-  transform: translateY(-3px);
-  filter: brightness(0.92);
-  color: var(--text-color);
-  box-shadow: 0 8px 24px var(--shadow-link-sm);
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--accent-secondary) 8%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent-secondary) 18%, transparent);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .btn-fill {
@@ -340,33 +311,31 @@ html.dark-mode .theme-toggle .icon-moon {
 }
 
 .btn-fill:hover {
-  color: var(--on-fill);
+  background: var(--fill-color);
   box-shadow: 0 8px 24px var(--shadow-link-md);
 }
 
-/* ===== Landing ===== */
+/* ===== Landing: the portfolio hero ===== */
 .home {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 72px 16px 64px;
-  text-align: center;
+  min-height: calc(100svh - 80px);
+  padding: 40px var(--page-pad) 64px;
 }
 
-.chip {
-  margin-bottom: 18px;
-  color: var(--muted-color);
-  font-size: 18px;
-  letter-spacing: 0.5px;
+.home-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .hero-name {
   font-family: var(--font-hero);
-  font-size: clamp(44px, 6vw, 76px);
-  line-height: 1.15;
-  padding-bottom: 10px;
+  font-size: clamp(44px, 8.6vw, 128px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
   color: var(--text-color);
 }
 
@@ -374,27 +343,61 @@ html.high-contrast .hero-name {
   color: var(--link-color);
 }
 
+.hero-rule {
+  display: block;
+  height: 1px;
+  margin-top: 40px;
+  background: var(--border-color);
+  transform-origin: left;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 32px 64px;
+  padding-top: 36px;
+}
+
+.hero-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .hero-role {
-  color: var(--link-color);
-  font-size: clamp(22px, 3vw, 30px);
+  color: var(--accent-secondary);
+  font-size: clamp(22px, 2.4vw, 32px);
   font-style: italic;
   font-weight: 600;
-  letter-spacing: 0.3px;
+  line-height: 1.25;
+  letter-spacing: 0.2px;
 }
 
 .hero-stack {
-  margin-top: 10px;
-  color: var(--link-color);
+  margin-top: 12px;
   font-family: var(--font-mono);
   font-size: 15px;
+  font-weight: 500;
   letter-spacing: 0.04em;
+}
+
+.hero-about {
+  max-width: 46ch;
+  margin-top: 24px;
+  color: var(--muted-color);
+  font-size: 1.075rem;
+  line-height: 1.75;
+}
+
+.hero-location {
+  margin-top: 10px;
+  color: var(--accent-secondary);
+  font-weight: 600;
 }
 
 .social {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 18px;
+  gap: 12px;
   margin-top: 24px;
   padding: 0;
   list-style: none;
@@ -410,46 +413,39 @@ html.high-contrast .hero-name {
   border-radius: 999px;
   background: var(--social-icon-bg);
   color: var(--social-icon-color);
-  font-size: 1.1rem;
-  transition: transform 0.5s, box-shadow 0.2s, color 0.2s, border-color 0.2s, background-color 0.2s;
+  font-size: 1.05rem;
+  transition: transform 0.35s var(--ease-soft), color 0.35s var(--ease-soft), border-color 0.35s var(--ease-soft), background-color 0.35s var(--ease-soft);
 }
 
 .social a:hover {
-  transform: translateY(-3px) scale(1.15);
-  border-color: color-mix(in srgb, var(--link-color) 45%, transparent);
-  background: var(--link-color);
+  transform: translateY(-2px);
+  border-color: var(--accent-secondary);
+  background: var(--accent-secondary);
   color: var(--white-color);
-  box-shadow: 0 0 0 2px var(--background-color), 0 0 0 4px var(--link-color);
 }
 
-.hero-about {
-  max-width: 600px;
-  margin-top: 26px;
-  color: var(--muted-color);
-  font-size: 1.08rem;
-  line-height: 1.75;
-  text-wrap: balance;
+/* The proof panel of the portfolio hero, here holding the three resumes. */
+.hero-panel {
+  align-self: start;
+  padding: 32px 36px;
+  border-radius: 16px;
+  background: var(--panel);
 }
 
-.hero-location {
-  margin-top: 8px;
-  color: var(--link-color);
+html.high-contrast .hero-panel {
+  border: 1px solid var(--border-color);
+}
+
+.hero-availability {
+  font-size: 15.5px;
   font-weight: 600;
-}
-
-.cv-list {
-  width: 100%;
-  max-width: 600px;
-  margin-top: 48px;
-  text-align: left;
 }
 
 .section-label {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 14px;
-  color: var(--link-color);
+  color: var(--accent-secondary);
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 500;
@@ -461,44 +457,92 @@ html.high-contrast .hero-name {
   content: "";
   flex: 1;
   height: 1px;
-  background: var(--border-color);
+  background: color-mix(in srgb, var(--accent-secondary) 30%, transparent);
 }
 
-.cv-cards {
-  display: grid;
-  gap: 12px;
+.hero-panel .section-label {
+  margin-top: 24px;
+}
+
+.cv-rows {
+  margin-top: 6px;
   padding: 0;
   list-style: none;
 }
 
-.cv-card {
+.cv-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 16px;
-  padding: 14px 16px;
-  border: 1px solid var(--border-color);
-  border-radius: 14px;
-  background: var(--white-color);
-  box-shadow: 0 2px 8px var(--shadow-dark-sm);
+  gap: 10px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-secondary) 22%, transparent);
 }
 
-.cv-card-lang {
+.cv-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.cv-row-lang {
   display: flex;
   align-items: center;
   gap: 12px;
   font-weight: 600;
 }
 
-.cv-card-actions {
+.cv-row-actions {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
-.cv-card .btn {
-  padding: 5px 12px;
-  font-size: 0.95rem;
+.cv-row .btn {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+/* Entrance, as on the portfolio: the name lands, the rule draws itself, the columns follow. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.8s var(--ease-entrance) both;
+  }
+
+  .rise-2 {
+    animation-delay: 220ms;
+  }
+
+  .rise-3 {
+    animation-delay: 340ms;
+  }
+
+  .rise-4 {
+    animation-delay: 420ms;
+  }
+
+  .hero-rule {
+    animation: draw 1.1s var(--ease-entrance) 120ms both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* ===== Resume page ===== */
@@ -525,6 +569,7 @@ html.high-contrast .hero-name {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 36px;
   margin-right: auto;
   color: var(--text-color);
   font-family: var(--font-hero);
@@ -534,7 +579,12 @@ html.high-contrast .hero-name {
 }
 
 .toolbar-home .icon {
-  color: var(--link-color);
+  color: var(--accent-secondary);
+  font-size: 15px;
+}
+
+.toolbar-home .label-short {
+  font-family: var(--font-body);
   font-size: 15px;
 }
 
@@ -556,18 +606,18 @@ html.high-contrast .hero-name {
 
 .toolbar .btn {
   margin-left: 6px;
-  padding: 6px 14px;
-  font-size: 0.95rem;
+  padding: 7px 14px;
+  font-size: 14px;
 }
 
+/* The sheet: flat paper with a hairline; no shadow at rest. */
 .paper {
   max-width: 900px;
   margin: 28px auto 64px;
   padding: 48px 56px;
   border: 1px solid var(--border-color);
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--white-color);
-  box-shadow: 0 8px 32px var(--shadow-dark-md);
 }
 
 .cv-head {
@@ -578,7 +628,9 @@ html.high-contrast .hero-name {
 .cv-name {
   font-family: var(--font-hero);
   font-size: clamp(34px, 5vw, 48px);
-  line-height: 1.1;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
 html.high-contrast .cv-name {
@@ -586,8 +638,8 @@ html.high-contrast .cv-name {
 }
 
 .cv-title {
-  margin-top: 6px;
-  color: var(--link-color);
+  margin-top: 8px;
+  color: var(--accent-secondary);
   font-size: 1.15rem;
   font-style: italic;
   font-weight: 600;
@@ -611,28 +663,32 @@ html.high-contrast .cv-name {
 }
 
 .cv-contact .icon {
-  color: var(--link-color);
+  color: var(--accent-secondary);
 }
 
 .cv-contact a {
   color: inherit;
+  transition: color 0.35s var(--ease-soft);
 }
 
 .cv-contact a:hover {
-  color: var(--link-color);
+  color: var(--accent-secondary);
 }
 
 .cv-section {
-  margin-top: 30px;
+  margin-top: 32px;
+}
+
+.cv-section > .section-label {
+  margin-bottom: 14px;
 }
 
 .cv-summary {
-  color: var(--text-color);
   line-height: 1.7;
 }
 
 .entry + .entry {
-  margin-top: 22px;
+  margin-top: 24px;
 }
 
 .entry-head {
@@ -644,20 +700,21 @@ html.high-contrast .cv-name {
 }
 
 .entry-org {
-  color: var(--link-color);
   font-size: 1.08rem;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .entry-dates {
   color: var(--muted-color);
   font-family: var(--font-mono);
   font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .entry-role {
   margin-top: 2px;
+  color: var(--accent-secondary);
   font-weight: 600;
 }
 
@@ -678,7 +735,7 @@ html.high-contrast .cv-name {
 }
 
 .entry li::marker {
-  color: var(--link-color);
+  color: var(--accent-secondary);
 }
 
 .entry-desc {
@@ -688,7 +745,7 @@ html.high-contrast .cv-name {
 
 .entry-tech {
   margin-top: 8px;
-  color: var(--link-color);
+  color: var(--muted-color);
   font-family: var(--font-mono);
   font-size: 0.82rem;
   line-height: 1.6;
@@ -698,10 +755,17 @@ html.high-contrast .cv-name {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  color: var(--text-color);
+  transition: color 0.35s var(--ease-soft);
 }
 
 .entry-org a .icon {
+  color: var(--accent-secondary);
   font-size: 0.72em;
+}
+
+.entry-org a:hover {
+  color: var(--accent-secondary);
 }
 
 .courses {
@@ -727,7 +791,7 @@ html.high-contrast .cv-name {
 
 .skills dt {
   display: inline;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .skills dt::after {
@@ -747,49 +811,73 @@ html.high-contrast .cv-name {
   text-align: center;
 }
 
-/* ===== Small screens ===== */
-@media (max-width: 640px) {
-  .home {
-    padding-top: 48px;
+.foot a {
+  color: var(--accent-secondary);
+}
+
+.label-short {
+  display: none;
+}
+
+/* ===== Tablet and below ===== */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
   }
 
-  .chip {
-    padding: 4px 14px;
-    border: 1px solid color-mix(in srgb, var(--link-color) 40%, transparent);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--link-color) 8%, transparent);
-    color: var(--link-color);
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0;
+  .hero-panel {
+    max-width: 640px;
+  }
+}
+
+/* ===== Phones ===== */
+@media (max-width: 600px) {
+  .home {
+    min-height: 0;
+    padding-top: 32px;
+    padding-bottom: 40px;
   }
 
   .hero-name {
-    font-size: 11vw;
-    white-space: nowrap;
-    padding-bottom: 4px;
+    font-size: 11.5vw;
+  }
+
+  .hero-rule {
+    margin-top: 24px;
+  }
+
+  .hero-grid {
+    padding-top: 24px;
+  }
+
+  .hero-role {
+    font-size: min(5.4vw, 24px);
+  }
+
+  .hero-stack {
+    font-size: 13px;
   }
 
   .hero-about {
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.7;
   }
 
-  .cv-card-actions {
+  .hero-panel {
+    padding: 24px;
+  }
+
+  .cv-row-actions {
     width: 100%;
   }
 
-  .cv-card-actions .btn {
+  .cv-row-actions .btn {
     flex: 1;
   }
 
   .toolbar-inner {
     gap: 4px;
     padding: 6px 10px;
-  }
-
-  .toolbar-home .label {
-    display: none;
   }
 
   .toolbar .nav-icon {
@@ -807,25 +895,22 @@ html.high-contrast .cv-name {
 
   .toolbar .btn {
     margin-left: 4px;
-    padding: 5px 10px;
+    padding: 6px 10px;
+  }
+
+  .toolbar .label-long,
+  .toolbar-home .label {
+    display: none;
+  }
+
+  .toolbar .label-short {
+    display: inline;
   }
 
   .paper {
     margin: 14px 10px 40px;
     padding: 28px 18px;
     border-radius: 14px;
-  }
-}
-
-@media (max-width: 380px) {
-  .toolbar .btn .label-long {
-    display: none;
-  }
-}
-
-@media (min-width: 381px) {
-  .toolbar .btn .label-short {
-    display: none;
   }
 }
 
@@ -837,7 +922,7 @@ html.high-contrast .cv-name {
   }
 }
 
-/* ===== Print: the page itself prints as a clean resume ===== */
+/* ===== Print: the page itself prints as a clean resume (system colors, not theme colors) ===== */
 @media print {
   @page {
     margin: 14mm;
@@ -845,8 +930,8 @@ html.high-contrast .cv-name {
 
   html,
   body {
-    background: #fff !important;
-    color: #000 !important;
+    background: Canvas !important;
+    color: CanvasText !important;
   }
 
   .nav,
@@ -861,12 +946,7 @@ html.high-contrast .cv-name {
     margin: 0;
     padding: 0;
     border: 0;
-    box-shadow: none;
-    background: #fff;
-  }
-
-  .cv-contact a::after {
-    content: none;
+    background: Canvas;
   }
 
   .entry {
