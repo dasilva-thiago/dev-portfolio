@@ -18,7 +18,7 @@ A multilingual, accessible developer portfolio built with React, TypeScript and 
     <td><img src="docs/screenshots/mobile-hero.webp" alt="Mobile hero" width="220"></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/desktop-projects.webp" alt="Desktop projects section with the eduAssets and Buenos Aires Explorer cards" width="640"></td>
+    <td><img src="docs/screenshots/desktop-projects.webp" alt="Desktop projects section with the featured eduAssets card and the start of the next project cards" width="640"></td>
     <td><img src="docs/screenshots/mobile-projects.webp" alt="Mobile projects section" width="220"></td>
   </tr>
   <tr>
